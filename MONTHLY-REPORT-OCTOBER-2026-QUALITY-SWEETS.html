@@ -507,33 +507,7 @@
       color: #fbbf24;
     }
 
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .container {
-        box-shadow: none;
-        border: none;
-        max-width: 100%;
-        border-radius: 0;
-      }
-      .page-break {
-        page-break-before: always;
-      }
-      .panel, .kpi-card, tr, .grid-2, .grid-3, .task-item {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-      .tasks-page-section {
-        padding: 16px 22px;
-        box-sizing: border-box;
-      }
-    }
-
-    @media (max-width: 768px) {
+    @media screen and (max-width: 768px) {
       .kpi-row {
         grid-template-columns: 1fr 1fr;
       }
@@ -552,6 +526,169 @@
       }
       .meta-box {
         text-align: left;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 8mm 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .container {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+      }
+      .top-bar {
+        padding: 16px 22px !important;
+        flex-direction: row !important;
+        align-items: center !important;
+      }
+      .top-bar h1 {
+        font-size: 20px !important;
+      }
+      .content {
+        padding: 14px 18px !important;
+      }
+      .kpi-row {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+      }
+      .kpi-card {
+        padding: 10px 12px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .kpi-header {
+        font-size: 10px !important;
+        margin-bottom: 4px !important;
+      }
+      .kpi-number {
+        font-size: 22px !important;
+        margin-bottom: 4px !important;
+      }
+      .kpi-sub {
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+      }
+      .kpi-delta {
+        font-size: 9.5px !important;
+        padding: 1px 4px !important;
+      }
+      .highlight-card {
+        padding: 12px 16px !important;
+        margin: 12px 0 0 0 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .highlight-card h3 {
+        font-size: 13.5px !important;
+        margin-bottom: 8px !important;
+      }
+      .highlight-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px 16px !important;
+      }
+      .highlight-grid li {
+        font-size: 10.5px !important;
+        line-height: 1.35 !important;
+      }
+      .section-title {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+        margin-top: 14px !important;
+        margin-bottom: 8px !important;
+        font-size: 14.5px !important;
+      }
+      .grid-2 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+        margin-bottom: 14px !important;
+      }
+      .grid-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+      }
+      .panel {
+        padding: 12px 14px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      table th {
+        padding: 6px 10px !important;
+        font-size: 10px !important;
+      }
+      table td {
+        padding: 5px 10px !important;
+        font-size: 10.5px !important;
+      }
+      .funnel-list {
+        gap: 6px !important;
+      }
+      .funnel-item {
+        padding: 6px 10px !important;
+        font-size: 11px !important;
+      }
+      .page-break {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+      .tasks-page-section {
+        padding: 10px 14px !important;
+        box-sizing: border-box !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .tasks-header {
+        margin-bottom: 6px !important;
+        padding-bottom: 4px !important;
+      }
+      .tasks-title-group h2 {
+        font-size: 13.5px !important;
+      }
+      .tasks-title-group p {
+        font-size: 9.5px !important;
+      }
+      .tasks-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 3px 10px !important;
+      }
+      .task-item {
+        padding: 3px 6px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .task-item-title {
+        font-size: 9.2px !important;
+      }
+      .task-check {
+        font-size: 9.2px !important;
+      }
+      .task-item-desc {
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+        padding-left: 10px !important;
+      }
+      .tasks-footer-bar {
+        margin-top: 6px !important;
+        padding-top: 4px !important;
+        font-size: 8.5px !important;
       }
     }
   </style>
@@ -643,6 +780,8 @@
           </li>
         </ul>
       </div>
+
+      <div class="page-break"></div>
 
       <!-- SECTION 1: EXECUTIVE SUMMARY -->
       <div class="section-title">1. Commercial Performance Executive Summary</div>
@@ -850,6 +989,8 @@
           * In October, the number of distinct keywords generating clicks grew from 42 to over 190 unique queries, driven by indexed pages for sweets, festive gift boxes, and dining items.
         </div>
       </div>
+
+      <div class="page-break"></div>
 
       <!-- Top Pages Table -->
       <div class="panel" style="margin-bottom: 24px;">
@@ -1062,6 +1203,8 @@
         </div>
       </div>
 
+      <div class="page-break"></div>
+
       <!-- SECTION 5: GOOGLE BUSINESS PROFILE VISUAL INSIGHTS -->
       <div class="section-title">5. Google Business Profile Performance (Official Metrics)</div>
       <p style="font-size: 13px; color: var(--slate); margin-bottom: 16px; line-height: 1.5;">
@@ -1182,6 +1325,8 @@
         </div>
       </div>
 
+      <div class="page-break"></div>
+
       <div class="grid-2" style="margin-top: 20px;">
         <!-- Map 5: pani puri near me -->
         <div class="panel">
@@ -1206,7 +1351,7 @@
           <div style="padding: 8px 10px; background: #ffffff; text-align: center;">
             <img src="./assets/reporte-octubre-2026/geogrid-samosas-near-me.png" alt="Geo-Grid samosas near me" style="max-height: 210px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid var(--border);">
             <div style="font-size: 10.5px; color: var(--muted); margin-top: 6px; text-align: left; line-height: 1.35;">
-              ⚡ <strong>Work in Progress (Bonsai TSK-02056):</strong> Scans show central visibility (#14) with room to grow. This is the immediate focus to build out hot snacks alongside established sweet rankings.
+              ⚡ <strong>Work in Progress:</strong> Scans show central visibility (#14) with room to grow. This is the immediate focus to build out hot snacks alongside established sweet rankings.
             </div>
           </div>
         </div>
@@ -1254,7 +1399,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Creation and Publication of 40 Local Directory Citations (TSK-01877)</span>
+              <span>Creation and Publication of 40 Local Directory Citations</span>
             </div>
             <div class="task-item-desc">
               Submitted and verified NAP (Name, Address, Phone) details across 40 business directories to strengthen local authority in Google Maps.
@@ -1264,7 +1409,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP UI: Redesign and Enlarge 'Add to Cart' Button (TSK-01967)</span>
+              <span>PDP UI: Redesign and Enlarge 'Add to Cart' Button</span>
             </div>
             <div class="task-item-desc">
               Updated layout and button dimensions for the primary call to action on mobile and desktop product pages to increase cart additions.
@@ -1274,7 +1419,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP UI: Hide Pinterest Button ('Save / Pin It') (TSK-01966)</span>
+              <span>PDP UI: Hide Pinterest Button ('Save / Pin It')</span>
             </div>
             <div class="task-item-desc">
               Removed secondary sharing buttons from product pages to eliminate distractions in the purchase funnel.
@@ -1284,7 +1429,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP UI: Hide 'Add to Wish List' Button (TSK-01965)</span>
+              <span>PDP UI: Hide 'Add to Wish List' Button</span>
             </div>
             <div class="task-item-desc">
               Streamlined product pages for direct ordering by removing non-essential secondary actions.
@@ -1294,7 +1439,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Global Heading Tree Structure Repair (TSK-01959)</span>
+              <span>Global Heading Tree Structure Repair</span>
             </div>
             <div class="task-item-desc">
               Rebuilt H1, H2, and H3 hierarchies across site templates to ensure clean crawling and indexation by Googlebot.
@@ -1304,7 +1449,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP Optimization Batch 1: Milk Cake (Alwar Ka Mawa) - ID 105 (TSK-01958)</span>
+              <span>PDP Optimization Batch 1: Milk Cake (Alwar Ka Mawa) - ID 105</span>
             </div>
             <div class="task-item-desc">
               Updated meta title, expanded description with ingredients and weight options, and added Product schema markup.
@@ -1314,7 +1459,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP Optimization Batch 1: Imarti (Amriti / Jahangir) - ID 94 (TSK-01957)</span>
+              <span>PDP Optimization Batch 1: Imarti (Amriti / Jahangir) - ID 94</span>
             </div>
             <div class="task-item-desc">
               On-page content updates targeting traditional festive sweet searches, with clear packaging details for online orders.
@@ -1324,7 +1469,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP Optimization Batch 1: Moong Dal Halwa - ID 92 (TSK-01956)</span>
+              <span>PDP Optimization Batch 1: Moong Dal Halwa - ID 92</span>
             </div>
             <div class="task-item-desc">
               Added targeted copy, semantic keywords, JSON-LD structured data, and descriptive alt text for product images.
@@ -1334,7 +1479,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP Optimization Batch 1: Rasgulla (Roshogolla) - ID 126 (TSK-01955)</span>
+              <span>PDP Optimization Batch 1: Rasgulla (Roshogolla) - ID 126</span>
             </div>
             <div class="task-item-desc">
               Targeted core Bengali sweet search terms to capture national demand across the US.
@@ -1344,7 +1489,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP Optimization Batch 1: Gulab Jamun - ID 127 (TSK-01954)</span>
+              <span>PDP Optimization Batch 1: Gulab Jamun - ID 127</span>
             </div>
             <div class="task-item-desc">
               Optimized copy for high-volume sweet queries, including review schema and thermal packaging details.
@@ -1354,7 +1499,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP Optimization Batch 1: Besan Ladoo - ID 98 (TSK-01953)</span>
+              <span>PDP Optimization Batch 1: Besan Ladoo - ID 98</span>
             </div>
             <div class="task-item-desc">
               Added festive keyword targeting (Diwali, Karva Chauth), moving the product page to Google page 1.
@@ -1364,7 +1509,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP Optimization Batch 1: Motichur Ladoo - ID 104 (TSK-01952)</span>
+              <span>PDP Optimization Batch 1: Motichur Ladoo - ID 104</span>
             </div>
             <div class="task-item-desc">
               Structured product copy, FAQs, and box size options for gifting and event catering orders.
@@ -1374,7 +1519,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP Optimization Batch 1: Kaju Katli (Kaju Barfi) - ID 77 (TSK-01951)</span>
+              <span>PDP Optimization Batch 1: Kaju Katli (Kaju Barfi) - ID 77</span>
             </div>
             <div class="task-item-desc">
               Optimized product page for cashew sweets with Schema markup and product purity details.
@@ -1384,7 +1529,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP Optimization Batch 1: Plain Burfi (Mawa Barfi) - ID 112 (TSK-01950)</span>
+              <span>PDP Optimization Batch 1: Plain Burfi (Mawa Barfi) - ID 112</span>
             </div>
             <div class="task-item-desc">
               Added cultural context, traditional khoya milk ingredient details, and weight variants for express delivery.
@@ -1394,7 +1539,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>PDP Optimization Batch 1: Carrot Halwa (Gajar Ka Halwa) - ID 93 (TSK-01949)</span>
+              <span>PDP Optimization Batch 1: Carrot Halwa (Gajar Ka Halwa) - ID 93</span>
             </div>
             <div class="task-item-desc">
               Updated copy targeting winter seasonal searches in New Jersey and nationwide express delivery.
@@ -1404,7 +1549,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Landing Page Launch: Chole Bhatura (TSK-01904)</span>
+              <span>Landing Page Launch: Chole Bhatura</span>
             </div>
             <div class="task-item-desc">
               Published dedicated takeout menu page targeting North Indian hot food searches in Edison and Iselin.
@@ -1429,7 +1574,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Landing Page Launch: Pani Puri (TSK-01903)</span>
+              <span>Landing Page Launch: Pani Puri</span>
             </div>
             <div class="task-item-desc">
               Published dedicated high-intent page that positioned the listing at #18 in local map results for golgappa and Indian street food.
@@ -1439,7 +1584,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Landing Page Launch: Samosas (TSK-01872)</span>
+              <span>Landing Page Launch: Samosas</span>
             </div>
             <div class="task-item-desc">
               Core pillar page targeting "samosas near me" and bulk orders for parties, family gatherings, and catering.
@@ -1449,7 +1594,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Google Business Profile &amp; Review Link Integration on Homepage (TSK-01876)</span>
+              <span>Google Business Profile &amp; Review Link Integration on Homepage</span>
             </div>
             <div class="task-item-desc">
               Added a dedicated review section with a direct link to collect 5-star customer reviews from diners.
@@ -1459,7 +1604,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Final Tracking &amp; Ads Data Readiness QA Sign-Off (TSK-01816)</span>
+              <span>Final Tracking &amp; Ads Data Readiness QA Sign-Off</span>
             </div>
             <div class="task-item-desc">
               Completed full QA audit of tracking infrastructure to ensure data integrity ahead of future Google Ads campaigns.
@@ -1469,7 +1614,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Tracking Architecture &amp; Measurement IDs Documentation (TSK-01815)</span>
+              <span>Tracking Architecture &amp; Measurement IDs Documentation</span>
             </div>
             <div class="task-item-desc">
               Documented GTM container IDs, GA4 measurement streams, and custom event specifications in Bonsai for data governance.
@@ -1479,7 +1624,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>End-to-End Funnel Verification in GA4 DebugView (TSK-01814)</span>
+              <span>End-to-End Funnel Verification in GA4 DebugView</span>
             </div>
             <div class="task-item-desc">
               Verified the complete user flow in real time: site navigation, menu browsing, cart additions, checkout steps, completed purchases, and catering lead form submissions.
@@ -1489,7 +1634,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>High-Intent Page Event Rules Configuration (TSK-01813)</span>
+              <span>High-Intent Page Event Rules Configuration</span>
             </div>
             <div class="task-item-desc">
               Configured custom events to identify visitors browsing takeout menus, festive sweet gift boxes, and catering services.
@@ -1499,7 +1644,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Setup of 6 Pre-Ads Audience Segments in GA4 (TSK-01812)</span>
+              <span>Setup of 6 Pre-Ads Audience Segments in GA4</span>
             </div>
             <div class="task-item-desc">
               Created audience segments for recent buyers, cart abandoners, local visitors, and corporate catering prospects.
@@ -1509,7 +1654,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Key Event (Conversions) Configuration in GA4 (TSK-01811)</span>
+              <span>Key Event (Conversions) Configuration in GA4</span>
             </div>
             <div class="task-item-desc">
               Configured primary conversion events for completed purchases (<code>purchase</code>), catering inquiries (<code>generate_lead</code>), and phone call clicks (<code>click_call</code>).
@@ -1519,7 +1664,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Email Contact Tracking Standardization - click_email (TSK-01810)</span>
+              <span>Email Contact Tracking Standardization - click_email</span>
             </div>
             <div class="task-item-desc">
               Set up event tracking for clicks on business email addresses for catering and custom sweet orders.
@@ -1529,7 +1674,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Phone Call Click Tracking Standardization - click_call (TSK-01809)</span>
+              <span>Phone Call Click Tracking Standardization - click_call</span>
             </div>
             <div class="task-item-desc">
               Implemented click-to-call tracking on header, footer, and mobile navigation phone links.
@@ -1539,7 +1684,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Privacy-Compliant Catering Lead Form Tracking (TSK-01808)</span>
+              <span>Privacy-Compliant Catering Lead Form Tracking</span>
             </div>
             <div class="task-item-desc">
               Configured <code>generate_lead</code> tracking for catering inquiry forms without collecting or passing personal identifiable information (zero PII).
@@ -1549,7 +1694,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Unwanted Referral Exclusions in GA4 (TSK-01807)</span>
+              <span>Unwanted Referral Exclusions in GA4</span>
             </div>
             <div class="task-item-desc">
               Configured referral exclusions for payment processors and third-party gateways to ensure accurate organic attribution.
@@ -1559,7 +1704,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Extended GA4 Data Retention to 14 Months (TSK-01806)</span>
+              <span>Extended GA4 Data Retention to 14 Months</span>
             </div>
             <div class="task-item-desc">
               Increased default data retention to 14 months to support year-over-year comparative reporting.
@@ -1569,7 +1714,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Overall Architecture: Website Tracking &amp; Ads Data Readiness (TSK-01805)</span>
+              <span>Overall Architecture: Website Tracking &amp; Ads Data Readiness</span>
             </div>
             <div class="task-item-desc">
               Implemented tracking framework across the online store, local profile links, and analytics accounts.
