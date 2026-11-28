@@ -8,11 +8,14 @@ Columns configured:
    - Bengali Sweets (/bengali-sweets/)
    - Indian Snacks & Namkeen (/indian-snacks/)
    - Mithai Boxes & Gift Baskets (/mithai-box/)
-3. Visit & Order:
+3. Visit & Order & Festivals:
    - Takeout Menu (/menu/)
    - Catering & Bulk Orders (/catering/)
    - Quality Sweets Iselin NJ Store (/locations/iselin-nj/)
    - Contact Us (/contact-us/)
+   Festivals:
+   - Diwali Sweets & Gift Boxes (/seasonal/diwali-sweets-online/)
+   - Holi Sweets & Snacks (/seasonal/holi-sweets-snacks/)
 4. About & Help:
    - About Us (/about-us/)
    - Shipping & Refunds (/shipping-refunds/)
@@ -88,7 +91,7 @@ FOOTER_NAV_SCRIPT_HTML = r"""<script id="qs-footer-nap">
           colShop.className = 'Column qs-col-shop';
           colShop.innerHTML = [
             '<div class="footer-area Block" id="qs-footer-shop">',
-            '  <h2>Shop</h2>',
+            '  <h3>Shop</h3>',
             '  <div class="custom_content BlockContent">',
             '    <ul>',
             '      <li><a href="/indian-sweets/">All Indian Sweets</a></li>',
@@ -96,27 +99,34 @@ FOOTER_NAV_SCRIPT_HTML = r"""<script id="qs-footer-nap">
             '      <li><a href="/bengali-sweets/">Bengali Sweets</a></li>',
             '      <li><a href="/indian-snacks/">Indian Snacks &amp; Namkeen</a></li>',
             '      <li><a href="/mithai-box/">Mithai Boxes &amp; Gift Baskets</a></li>',
-            '      <li><a href="/seasonal/diwali-sweets-online/">Diwali Sweets &amp; Gift Boxes</a></li>',
-            '      <li><a href="/seasonal/holi-sweets-snacks/">Holi Sweets &amp; Snacks</a></li>',
             '    </ul>',
             '  </div>',
             '</div>'
           ].join('\n');
         }
 
-        // Column 2: Visit & Order
+        // Column 2: Visit & Order + Festivals
         var colVisit = columns[2];
         if (colVisit) {
           colVisit.className = 'Column qs-col-visit';
           colVisit.innerHTML = [
             '<div class="footer-area Block" id="qs-footer-visit">',
-            '  <h2>Visit &amp; Order</h2>',
+            '  <h3>Visit &amp; Order</h3>',
             '  <div class="custom_content BlockContent">',
             '    <ul>',
             '      <li><a href="/menu/">Takeout Menu</a></li>',
             '      <li><a href="/catering/">Catering &amp; Bulk Orders</a></li>',
             '      <li><a href="/locations/iselin-nj/">Quality Sweets Iselin NJ Store</a></li>',
             '      <li><a href="/contact-us/">Contact Us</a></li>',
+            '    </ul>',
+            '  </div>',
+            '</div>',
+            '<div class="footer-area Block" id="qs-footer-festivals">',
+            '  <h3>Festivals</h3>',
+            '  <div class="custom_content BlockContent">',
+            '    <ul>',
+            '      <li><a href="/seasonal/diwali-sweets-online/">Diwali Sweets &amp; Gift Boxes</a></li>',
+            '      <li><a href="/seasonal/holi-sweets-snacks/">Holi Sweets &amp; Snacks</a></li>',
             '    </ul>',
             '  </div>',
             '</div>'
@@ -129,7 +139,7 @@ FOOTER_NAV_SCRIPT_HTML = r"""<script id="qs-footer-nap">
         colAbout.style.display = 'block';
         colAbout.innerHTML = [
           '<div class="footer-area Block" id="qs-footer-about">',
-          '  <h2>About &amp; Help</h2>',
+          '  <h3>About &amp; Help</h3>',
           '  <div class="custom_content BlockContent">',
           '    <ul>',
           '      <li><a href="/about-us/">About Us</a></li>',
@@ -155,11 +165,12 @@ FOOTER_NAV_SCRIPT_HTML = r"""<script id="qs-footer-nap">
         '#FooterUpper > .Column { float: none !important; margin: 0 !important; display: block !important; }',
         '#FooterUpper > .Column.contact { flex: 1 1 270px !important; max-width: 310px !important; }',
         '#FooterUpper > .Column:not(.contact) { flex: 1 1 180px !important; max-width: 230px !important; }',
+        '#FooterUpper #qs-footer-festivals { margin-top: 18px !important; }',
         '#FooterUpper .BlockContent ul { list-style: none !important; padding: 0 !important; margin: 0 !important; }',
         '#FooterUpper .BlockContent li { font-size: 13.5px !important; line-height: 27px !important; padding: 0 0 0 14px !important; margin: 0 !important; }',
         '#FooterUpper .BlockContent li a { color: #fce8cc !important; text-decoration: none !important; transition: color 0.18s ease !important; font-family: "Plus Jakarta Sans", sans-serif !important; }',
         '#FooterUpper .BlockContent li a:hover { color: #ffd700 !important; text-decoration: underline !important; }',
-        '#FooterUpper h2 { font-family: "Marcellus", Georgia, serif !important; font-size: 19px !important; color: #d4af37 !important; margin: 0 0 12px 0 !important; }',
+        '#FooterUpper h2, #FooterUpper h3, #FooterUpper .Column h3 { font-family: "Marcellus", Georgia, serif !important; font-size: 19px !important; color: #d4af37 !important; margin: 0 0 12px 0 !important; }',
         '@media (max-width: 800px) { #FooterUpper > .Column { flex: 1 1 45% !important; max-width: 48% !important; } }',
         '@media (max-width: 520px) { #FooterUpper > .Column { flex: 1 1 100% !important; max-width: 100% !important; } }'
       ].join('\n');

@@ -6,7 +6,10 @@
 **Lote Inicial (Lote 1):** 10 Productos Insignia de Mayor Búsqueda en EE. UU.  
 **Lote 2:** 10 Especialidades de Halwa & Dulces Tradicionales  
 **Lote 3:** 10 Especialidades de la Familia de Barfis & Khoya  
-**Estado:** **Lotes 1, 2 y 3 Completos (30 de 30 Productos) Desplegados y Verificados en Producción (100% OK)**  
+**Lote 4:** 11 Dulces Bengalíes de Chhena Fresco  
+**Lote 5:** 11 Snacks Salados & Namkeen  
+**Lote 6:** 27 Cajas de Regalo Festivas & Cestas de Mithai (+ 2 dulces tradicionales restantes: Badana y Rewdi)  
+**Estado:** **Lotes 1 al 6 Completos (81 de 81 Productos Visibles Optimizados y Verificados en Producción — 100% OK)**  
 
 ---
 
@@ -26,9 +29,9 @@ El catálogo físico de dulces y snacks se optimizará en lotes sucesivos de 10 
 1. **Lote 1:** 10 Productos Flagship de Alto Volumen (Halwas, Ladoos, Barfis, Gulab Jamun, Rasgulla, etc.) — **[COMPLETADO 100%]**
 2. **Lote 2:** Especialidades de Halwa & Dulces Tradicionales (Balushahi, Peda varieties, Gujia, Jalebi, Mysore Pak, Kala Jamun, Angoori Jamun, Petha) — **[COMPLETADO 100%]**
 3. **Lote 3:** Familia de Barfis & Variedades de Khoya (Pista Burfi, Besan Burfi, Chocolate Burfee, Gajar Burfi, Patisa, Pista Pan, Kaju Roll, Khoya Kalakand, Coconut Jamun, Malai Jamun) — **[COMPLETADO 100%]**
-4. **Lote 4:** Dulces Bengalíes de Chhena Fresco (Chum Chums en 5 sabores, Sandesh, Kalakand).
-5. **Lote 5:** Snacks Salados & Namkeen (Mathi varieties, Namak Para, Sev, Spiced Cashews).
-6. **Lote 6:** Cajas de Regalo Festivas & Cestas (Ganesh Boxes, Peacock Box, Gift Baskets).
+4. **Lote 4:** Dulces Bengalíes de Chhena Fresco (11 productos: Kashmiri Peeta, Mango Sandesh, Pista Sandesh, Malai Sandwich, Cream Roll, Chenna Murgi, Kesar Chum Chum, Rose Angoori Rasgulla, Angoori Rasgulla, Bengali Kalakand, Kadam Keer) — **[COMPLETADO 100%]**
+5. **Lote 5:** Snacks Salados & Namkeen (11 productos: Red Chili Kaju, Black Pepper Cashew, Small Mathi, Matri/Namak Para, Sakar Para, Gud Para, Sweet Mathi, Unsalted Mathi, Thick Sev, Snack Mix, Fine Sev) — **[COMPLETADO 100%]**
+6. **Lote 6:** Cajas de Regalo Festivas & Cestas de Mithai (27 cajas y cestas + Badana y Rewdi — 29 productos) — **[COMPLETADO 100%]**
 
 ---
 
