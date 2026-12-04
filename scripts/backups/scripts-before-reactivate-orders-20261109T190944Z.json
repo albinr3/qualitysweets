@@ -1,0 +1,89 @@
+{
+  "data": [
+    {
+      "uuid": "548612e1-c479-44a6-80b0-b173bf7c8683",
+      "name": "Category Labels Without Headings",
+      "description": "Converts duplicate legacy Categories H2 elements into non-semantic labels.",
+      "html": "<script id=\"qs-category-labels-not-headings\">(function(){function replaceCategoryHeadings(){document.querySelectorAll(\"h2\").forEach(function(oldNode){if(oldNode.textContent.trim().toLowerCase()!==\"categories\")return;var replacement=document.createElement(\"div\");Array.prototype.forEach.call(oldNode.attributes,function(attribute){replacement.setAttribute(attribute.name,attribute.value);});replacement.classList.add(\"qs-category-label\");replacement.innerHTML=oldNode.innerHTML;oldNode.parentNode.replaceChild(replacement,oldNode);});}if(document.readyState===\"loading\"){document.addEventListener(\"DOMContentLoaded\",replaceCategoryHeadings,{once:true});}else{replaceCategoryHeadings();}}());</script>",
+      "src": "",
+      "auto_uninstall": true,
+      "load_method": "default",
+      "location": "footer",
+      "visibility": "storefront",
+      "kind": "script_tag",
+      "date_created": "2026-09-12T20:18:20.123Z",
+      "date_modified": "2026-09-12T20:18:42.300Z",
+      "api_client_id": "i44e12sh5gl17fq5578rcp6mls7zo3e",
+      "enabled": true,
+      "consent_category": "essential",
+      "channel_id": 1,
+      "integrity_hashes": []
+    },
+    {
+      "uuid": "82cd9567-e15a-4758-be55-8aae4be06f46",
+      "name": "Quality Sweets Footer Navigation",
+      "description": "Configures 4-column footer navigation layout across all storefront pages.",
+      "html": "<script id=\"qs-footer-nap\">\n(function () {\n  function applyFooterStructure() {\n    var footerUpper = document.getElementById('FooterUpper');\n    if (!footerUpper) return;\n\n    // 1. Ensure NAP in Column 0 (Contact)\n    var contact = footerUpper.querySelector('.Column.contact .custom_content') || \n                  document.querySelector('#block_2 .custom_content');\n    if (contact && !contact.querySelector('.qs-footer-nap-name')) {\n      if (!contact.getAttribute('itemscope')) {\n        contact.setAttribute('itemscope', '');\n        contact.setAttribute('itemtype', 'https://schema.org/SweetShop');\n      }\n      var nameEl = document.createElement('div');\n      nameEl.className = 'qs-footer-nap-name';\n      nameEl.setAttribute('itemprop', 'name');\n      nameEl.textContent = 'Quality Sweets - Indian Sweets Shop';\n      nameEl.style.cssText = 'color: #ffd700; font-family: \"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif; font-weight: 700; font-size: 14.5px; line-height: 1.35; margin-bottom: 5px; display: block; letter-spacing: 0.2px;';\n      \n      var icon1 = contact.querySelector('.icon1');\n      if (icon1) {\n        if (!icon1.getAttribute('itemprop')) {\n          icon1.setAttribute('itemprop', 'address');\n          icon1.setAttribute('itemscope', '');\n          icon1.setAttribute('itemtype', 'https://schema.org/PostalAddress');\n        }\n        contact.insertBefore(nameEl, icon1);\n      } else {\n        contact.prepend(nameEl);\n      }\n      var icon2 = contact.querySelector('.icon2');\n      if (icon2 && !icon2.getAttribute('itemprop')) icon2.setAttribute('itemprop', 'telephone');\n      var icon3Link = contact.querySelector('.icon3 a');\n      if (icon3Link && !icon3Link.getAttribute('itemprop')) icon3Link.setAttribute('itemprop', 'email');\n    }\n\n    // 2. Transform Link Columns (Shop, Visit & Order, About & Help)\n    if (!footerUpper.querySelector('#qs-footer-shop')) {\n      var columns = footerUpper.querySelectorAll(':scope > .Column');\n      if (columns.length >= 3) {\n        // Column 1: Shop\n        var colShop = columns[1];\n        if (colShop) {\n          colShop.className = 'Column qs-col-shop';\n          colShop.innerHTML = [\n            '<div class=\"footer-area Block\" id=\"qs-footer-shop\">',\n            '  <h2>Shop</h2>',\n            '  <div class=\"custom_content BlockContent\">',\n            '    <ul>',\n            '      <li><a href=\"/indian-sweets/\">All Indian Sweets</a></li>',\n            '      <li><a href=\"/barfi/\">Barfi &amp; Kaju Katli</a></li>',\n            '      <li><a href=\"/bengali-sweets/\">Bengali Sweets</a></li>',\n            '      <li><a href=\"/indian-snacks/\">Indian Snacks &amp; Namkeen</a></li>',\n            '      <li><a href=\"/mithai-box/\">Mithai Boxes &amp; Gift Baskets</a></li>',\n            '    </ul>',\n            '  </div>',\n            '</div>'\n          ].join('\\n');\n        }\n\n        // Column 2: Visit & Order\n        var colVisit = columns[2];\n        if (colVisit) {\n          colVisit.className = 'Column qs-col-visit';\n          colVisit.innerHTML = [\n            '<div class=\"footer-area Block\" id=\"qs-footer-visit\">',\n            '  <h2>Visit &amp; Order</h2>',\n            '  <div class=\"custom_content BlockContent\">',\n            '    <ul>',\n            '      <li><a href=\"/menu/\">Takeout Menu</a></li>',\n            '      <li><a href=\"/catering/\">Catering &amp; Bulk Orders</a></li>',\n            '      <li><a href=\"/locations/iselin-nj/\">Quality Sweets Iselin NJ Store</a></li>',\n            '      <li><a href=\"/contact-us/\">Contact Us</a></li>',\n            '    </ul>',\n            '  </div>',\n            '</div>'\n          ].join('\\n');\n        }\n\n        // Column 3: About & Help (Column last)\n        var colAbout = columns.length >= 4 ? columns[3] : document.createElement('div');\n        colAbout.className = 'Column last qs-col-about';\n        colAbout.style.display = 'block';\n        colAbout.innerHTML = [\n          '<div class=\"footer-area Block\" id=\"qs-footer-about\">',\n          '  <h2>About &amp; Help</h2>',\n          '  <div class=\"custom_content BlockContent\">',\n          '    <ul>',\n          '      <li><a href=\"/about-us/\">About Us</a></li>',\n          '      <li><a href=\"/shipping-refunds/\">Shipping &amp; Refunds</a></li>',\n          '      <li><a href=\"/packaging-information/\">Packaging Information</a></li>',\n          '      <li><a href=\"/security-and-privacy/\">Security &amp; Privacy</a></li>',\n          '      <li><a href=\"/blog/\">Blog</a></li>',\n          '      <li><a href=\"/sitemap/\">Sitemap</a></li>',\n          '    </ul>',\n          '  </div>',\n          '</div>'\n        ].join('\\n');\n        if (columns.length < 4) footerUpper.appendChild(colAbout);\n      }\n    }\n\n    // 3. Apply layout styling\n    if (!document.getElementById('qs-footer-layout-style')) {\n      var style = document.createElement('style');\n      style.id = 'qs-footer-layout-style';\n      style.textContent = [\n        '#FooterUpper { display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; gap: 20px !important; }',\n        '#FooterUpper > .Column { float: none !important; margin: 0 !important; display: block !important; }',\n        '#FooterUpper > .Column.contact { flex: 1 1 270px !important; max-width: 310px !important; }',\n        '#FooterUpper > .Column:not(.contact) { flex: 1 1 180px !important; max-width: 230px !important; }',\n        '#FooterUpper .BlockContent ul { list-style: none !important; padding: 0 !important; margin: 0 !important; }',\n        '#FooterUpper .BlockContent li { font-size: 13.5px !important; line-height: 27px !important; padding: 0 0 0 14px !important; margin: 0 !important; }',\n        '#FooterUpper .BlockContent li a { color: #fce8cc !important; text-decoration: none !important; transition: color 0.18s ease !important; font-family: \"Plus Jakarta Sans\", sans-serif !important; }',\n        '#FooterUpper .BlockContent li a:hover { color: #ffd700 !important; text-decoration: underline !important; }',\n        '#FooterUpper h2 { font-family: \"Marcellus\", Georgia, serif !important; font-size: 19px !important; color: #d4af37 !important; margin: 0 0 12px 0 !important; }',\n        '@media (max-width: 800px) { #FooterUpper > .Column { flex: 1 1 45% !important; max-width: 48% !important; } }',\n        '@media (max-width: 520px) { #FooterUpper > .Column { flex: 1 1 100% !important; max-width: 100% !important; } }'\n      ].join('\\n');\n      document.head.appendChild(style);\n    }\n  }\n\n  if (document.readyState === 'loading') {\n    document.addEventListener('DOMContentLoaded', applyFooterStructure, { once: true });\n  } else {\n    applyFooterStructure();\n  }\n  window.addEventListener('load', applyFooterStructure, { once: true });\n})();\n</script>",
+      "src": "",
+      "auto_uninstall": true,
+      "load_method": "default",
+      "location": "footer",
+      "visibility": "storefront",
+      "kind": "script_tag",
+      "date_created": "2026-09-21T01:55:25.183Z",
+      "date_modified": "2026-09-21T02:13:21.762Z",
+      "api_client_id": "i44e12sh5gl17fq5578rcp6mls7zo3e",
+      "enabled": true,
+      "consent_category": "essential",
+      "channel_id": 1,
+      "integrity_hashes": []
+    },
+    {
+      "uuid": "f93dcd2b-1829-413d-9cdc-21d7fc3cea28",
+      "name": "Quality Sweets Header Navigation",
+      "description": "Injects Takeout Menu link and dropdown into desktop and mobile header navigation.",
+      "html": "<script id=\"qs-header-takeout-nav\">\n(function () {\n  function injectTakeoutMenu() {\n    var menus = document.querySelectorAll('.SideCategoryListFlyout > ul.sf-menu');\n    if (!menus || menus.length === 0) return;\n\n    menus.forEach(function (menu) {\n      if (menu.querySelector('.qs-nav-takeout')) return;\n\n      var li = document.createElement('li');\n      li.className = 'qs-nav-takeout';\n      li.innerHTML = '<a href=\"/menu/\">Takeout Menu</a>' +\n        '<ul>' +\n          '<li><a href=\"/menu/chaats/\">Chaat Counter</a></li>' +\n          '<li><a href=\"/menu/street-food-snacks/\">Hot Street Food &amp; Snacks</a></li>' +\n          '<li><a href=\"/menu/mithai-counter/\">Mithai Counter (In-Store)</a></li>' +\n          '<li><a href=\"/menu/drinks/\">Drinks &amp; Lassi</a></li>' +\n        '</ul>';\n\n      // Insert before Catering if present, otherwise append\n      var cateringLi = Array.from(menu.children).find(function (el) {\n        var a = el.querySelector(':scope > a');\n        return a && a.getAttribute('href') && a.getAttribute('href').indexOf('/catering/') !== -1;\n      });\n\n      if (cateringLi) {\n        menu.insertBefore(li, cateringLi);\n      } else {\n        menu.appendChild(li);\n      }\n    });\n\n    if (window.jQuery && typeof window.jQuery.fn.superfish === 'function') {\n      try { window.jQuery('ul.sf-menu').superfish(); } catch (e) {}\n    }\n  }\n\n  if (!document.getElementById('qs-header-takeout-style')) {\n    var style = document.createElement('style');\n    style.id = 'qs-header-takeout-style';\n    style.textContent = [\n      '#Header .PageMenu ul.sf-horizontal > li.qs-nav-takeout { flex: 0 1 auto !important; white-space: nowrap !important; }',\n      '#Header .PageMenu ul.sf-horizontal > li.qs-nav-takeout > a { font-weight: 700 !important; }',\n      '#Header .PageMenu ul.sf-horizontal > li.qs-nav-takeout:hover > ul { display: block !important; }',\n      '#Header .PageMenu ul.sf-horizontal > li.qs-nav-takeout ul { min-width: 220px !important; }',\n      '@media screen and (min-width: 1101px) {',\n      '  #Header .PageMenu #SideCategoryList > .BlockContent > .SideCategoryListFlyout > ul > li > a { font-size: 14.5px !important; padding: 12px 7px !important; }',\n      '}'\n    ].join('\\n');\n    document.head.appendChild(style);\n  }\n\n  if (document.readyState === 'loading') {\n    document.addEventListener('DOMContentLoaded', injectTakeoutMenu, { once: true });\n  } else {\n    injectTakeoutMenu();\n  }\n  window.addEventListener('load', injectTakeoutMenu, { once: true });\n})();\n</script>",
+      "src": "",
+      "auto_uninstall": true,
+      "load_method": "default",
+      "location": "head",
+      "visibility": "storefront",
+      "kind": "script_tag",
+      "date_created": "2026-09-29T16:59:25.779Z",
+      "date_modified": "2026-09-29T16:59:25.779Z",
+      "api_client_id": "i44e12sh5gl17fq5578rcp6mls7zo3e",
+      "enabled": true,
+      "consent_category": "essential",
+      "channel_id": 1,
+      "integrity_hashes": []
+    },
+    {
+      "uuid": "268a2c60-d857-4b45-9acb-35b1c0466d78",
+      "name": "Quality Sweets Walk-in Only Mode",
+      "description": "Walk-in only mode notification.",
+      "html": "<script id='qs-walkin-only-mode-stub'>console.log('Quality Sweets: Walk-in only mode is active');</script>",
+      "src": "",
+      "auto_uninstall": true,
+      "load_method": "default",
+      "location": "footer",
+      "visibility": "storefront",
+      "kind": "script_tag",
+      "date_created": "2026-11-04T13:43:32.328Z",
+      "date_modified": "2026-11-04T13:56:12.995Z",
+      "api_client_id": "i44e12sh5gl17fq5578rcp6mls7zo3e",
+      "enabled": true,
+      "consent_category": "essential",
+      "channel_id": 1,
+      "integrity_hashes": []
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "total": 4,
+      "count": 4,
+      "per_page": 50,
+      "current_page": 1,
+      "total_pages": 1
+    }
+  }
+}

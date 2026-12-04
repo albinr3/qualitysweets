@@ -1,0 +1,9 @@
+# Borrador de Diwali: notas para revisión
+
+- Vista previa local: [diwali-sweets-online-draft.html](diwali-sweets-online-draft.html). No se ha publicado en BigCommerce; incluye `noindex, nofollow` para revisión.
+- URL propuesta: `/seasonal/diwali-sweets-online/`. Antes de crearla, comprobar en BigCommerce y Search Console si existen páginas equivalentes, redirecciones o contenido duplicado, y si el tema admite la ruta.
+- Title: `Diwali Sweets & Gift Boxes | Quality Sweets`. Meta description: `Shop mithai and gift boxes for Diwali. Explore sweets for family celebrations and ask about corporate or bulk orders from Quality Sweets.` H1: `Diwali Sweets and Mithai Gift Boxes`.
+- Las páginas públicas de cajas, kaju katli, motichur ladoo y catering fueron consultadas; las versiones recuperadas pueden estar en caché. Confirmar enlaces, surtido, inventario, tamaños, precios y opciones de entrega y recogida antes de publicar. La imagen de la tarjeta de kaju katli muestra el mostrador, no una ficha individual.
+- Las fotos de surtido y motichur ladoo proceden del CDN de la tienda; las otras imágenes ya estaban en el proyecto. Verificar derechos, correspondencia con la oferta y precios eventualmente visibles en la foto del mostrador. Al trasladar la página, subir las imágenes locales y reemplazar sus rutas por URLs públicas.
+- Confirmar plazos, zonas, restricciones y capacidad para regalos corporativos y pedidos grandes; no se anuncian fechas, cantidades mínimas, precios ni personalización sin validar. Consultar ingredientes y alérgenos con el negocio.
+- Para el CMS, configurar title y descripción en sus campos, adaptar estilos al tema y evitar duplicar el H1 o pegar un segundo documento completo. Quitar la directiva `noindex` de la versión pública y comprobar enlaces, imágenes, CTA, visualización móvil, respuesta 200, canonical, indexación y sitemap. Revisar antes de cada temporada.

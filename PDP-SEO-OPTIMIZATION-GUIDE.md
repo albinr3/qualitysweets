@@ -4,7 +4,12 @@
 **CMS:** BigCommerce (Legacy Blueprint / Coffee Theme)  
 **Estrategia:** Optimización por Lotes (Por Partes) con Enfoque en Variantes Ortográficas y Nombres Tradicionales  
 **Lote Inicial (Lote 1):** 10 Productos Insignia de Mayor Búsqueda en EE. UU.  
-**Estado:** **Lote 1 Completo (10 de 10 Productos) Desplegado y Verificado en Producción (100% OK)**  
+**Lote 2:** 10 Especialidades de Halwa & Dulces Tradicionales  
+**Lote 3:** 10 Especialidades de la Familia de Barfis & Khoya  
+**Lote 4:** 11 Dulces Bengalíes de Chhena Fresco  
+**Lote 5:** 11 Snacks Salados & Namkeen  
+**Lote 6:** 27 Cajas de Regalo Festivas & Cestas de Mithai (+ 2 dulces tradicionales restantes: Badana y Rewdi)  
+**Estado:** **Lotes 1 al 6 Completos (81 de 81 Productos Visibles Optimizados y Verificados en Producción — 100% OK)**  
 
 ---
 
@@ -21,12 +26,12 @@ La auditoría forense del catálogo reveló que prácticamente todos los product
 
 El catálogo físico de dulces y snacks se optimizará en lotes sucesivos de 10 a 15 productos:
 
-1. **Lote 1 (Actual):** 10 Productos Flagship de Alto Volumen (Halwas, Ladoos, Barfis, Gulab Jamun, Rasgulla, etc.).
-2. **Lote 2:** Especialidades de Halwa & Dulces Tradicionales (Balushahi, Peda varieties, Gujia, etc.).
-3. **Lote 3:** Familia de Barfis (Pista Burfi, Besan Burfi, Chocolate Burfee, etc.).
-4. **Lote 4:** Dulces Bengalíes de Chhena Fresco (Chum Chums en 5 sabores, Sandesh, Kalakand).
-5. **Lote 5:** Snacks Salados & Namkeen (Mathi varieties, Namak Para, Sev, Spiced Cashews).
-6. **Lote 6:** Cajas de Regalo Festivas & Cestas (Ganesh Boxes, Peacock Box, Gift Baskets).
+1. **Lote 1:** 10 Productos Flagship de Alto Volumen (Halwas, Ladoos, Barfis, Gulab Jamun, Rasgulla, etc.) — **[COMPLETADO 100%]**
+2. **Lote 2:** Especialidades de Halwa & Dulces Tradicionales (Balushahi, Peda varieties, Gujia, Jalebi, Mysore Pak, Kala Jamun, Angoori Jamun, Petha) — **[COMPLETADO 100%]**
+3. **Lote 3:** Familia de Barfis & Variedades de Khoya (Pista Burfi, Besan Burfi, Chocolate Burfee, Gajar Burfi, Patisa, Pista Pan, Kaju Roll, Khoya Kalakand, Coconut Jamun, Malai Jamun) — **[COMPLETADO 100%]**
+4. **Lote 4:** Dulces Bengalíes de Chhena Fresco (11 productos: Kashmiri Peeta, Mango Sandesh, Pista Sandesh, Malai Sandwich, Cream Roll, Chenna Murgi, Kesar Chum Chum, Rose Angoori Rasgulla, Angoori Rasgulla, Bengali Kalakand, Kadam Keer) — **[COMPLETADO 100%]**
+5. **Lote 5:** Snacks Salados & Namkeen (11 productos: Red Chili Kaju, Black Pepper Cashew, Small Mathi, Matri/Namak Para, Sakar Para, Gud Para, Sweet Mathi, Unsalted Mathi, Thick Sev, Snack Mix, Fine Sev) — **[COMPLETADO 100%]**
+6. **Lote 6:** Cajas de Regalo Festivas & Cestas de Mithai (27 cajas y cestas + Badana y Rewdi — 29 productos) — **[COMPLETADO 100%]**
 
 ---
 
@@ -44,6 +49,40 @@ El catálogo físico de dulces y snacks se optimizará en lotes sucesivos de 10 
 | **8** | [Moong Dal Halwa](https://qualitysweetsnj.com/moong-dal-halwa/)<br>*(ID 92 / SKU 26)* | `Moong Dal Halwa`, `Mung Dal Halwa` | `Yellow Lentil Pudding`, `Desi Ghee Moong Halwa` | 2,400/mes | `Moong Dal Halwa \| Rich Desi Ghee Lentil Sweet \| Quality Sweets` | `Slow-roasted Moong Dal Halwa made with yellow lentils, desi ghee, mawa, and almonds. No preservatives. Warm, rich winter sweet shipped nationwide across USA.` *(155 ch)* |
 | **9** | [Imarti](https://qualitysweetsnj.com/imarti/)<br>*(ID 94 / SKU 28)* | `Imarti`, `Emarti`, `Amriti` | `Jahangir`, `Urad Dal Jalebi Flower` | 2,900/mes | `Imarti (Amriti / Jahangir) \| Fresh Urad Dal Sweet \| Quality Sweets` | `Crispy floral Imarti made from whipped urad dal batter, fried in rings and dipped in saffron syrup. Zero preservatives. Shipped fresh across the USA.` *(152 ch)* |
 | **10** | [Milk Cake](https://qualitysweetsnj.com/milk-cake/)<br>*(ID 105 / SKU 40)* | `Milk Cake`, `Milkcake`, `Alwar Milk Cake` | `Alwar Ka Mawa Cake`, `Kalakand Barfi` | 4,400/mes | `Milk Cake (Alwar Ka Mawa) \| Grainy Caramelized Sweet \| Quality Sweets` | `Authentic two-tone Milk Cake made by slowly caramelizing whole milk into grainy khoya. Cardamom-spiced with no preservatives. Shipped fresh across the USA.` *(153 ch)* |
+
+---
+
+## 3B. Matriz del Lote 2 (Especialidades de Halwa & Dulces Tradicionales)
+
+| # | Producto (ID / SKU / URL) | Variantes Ortográficas | Nombres Alternativos / Culturales | Volumen EE. UU. | Page Title Optimizado | Meta Description Optimizada |
+|---|---|---|---|:---:|---|---|
+| **1** | [Balushahi](https://qualitysweetsnj.com/balushahi/)<br>*(ID 97 / SKU 31)* | `Balushahi`, `Badusha`, `Badushah` | `Bhala Shahi`, `Indian Glazed Doughnut` | 2,400/mes *(Pico 4,400)* | `Balushahi (Badusha) \| Crispy Flaky Mithai \| Quality Sweets` | `Traditional North Indian Balushahi pastry glazed in pure sugar syrup. Crisp on the outside, flaky and soft inside. Zero preservatives. Ships fresh across USA.` *(158 ch)* |
+| **2** | [Gujia](https://qualitysweetsnj.com/gujia/)<br>*(ID 166 / SKU 108)* | `Gujia`, `Gujiya` | `Mawa Gujiya`, `Karanji`, `Ghughra`, `Pedakiya` | 3,990/mes *(Pico 11,200)* | `Gujia (Gujiya) \| Khoya & Nut Stuffed Sweet \| Quality Sweets` | `Crisp golden Gujia filled with slow-roasted khoya, dry fruits, and green cardamom. Traditional festival sweet. 0 preservatives. Shipped fresh across the USA.` *(157 ch)* |
+| **3** | [Malai Peda](https://qualitysweetsnj.com/malai-peda/)<br>*(ID 86 / SKU 20)* | `Malai Peda`, `Doodh Peda` | `Mathura Peda`, `Khoya Peda`, `Milk Peda` | 4,570/mes *(Peda 4,400)* | `Malai Peda (Doodh Peda) \| Fresh Milk Sweet \| Quality Sweets` | `Creamy Malai Peda crafted from simmered whole milk and green cardamom. Traditional melt-in-mouth texture with zero preservatives. Shipped fresh across the USA.` *(159 ch)* |
+| **4** | [Kesar Peda](https://qualitysweetsnj.com/kesar-peda/)<br>*(ID 150 / SKU 90)* | `Kesar Peda`, `Saffron Peda` | `Kesar Doodh Peda`, `Mawa Peda`, `Kesari Peda` | 4,660/mes *(Peda 4,400)* | `Kesar Peda \| Saffron Infused Milk Fudge \| Quality Sweets` | `Golden Kesar Peda made with slow-cooked khoya, pure saffron strands, and green cardamom. Zero preservatives. Handcrafted daily and shipped fresh in the USA.` *(156 ch)* |
+| **5** | [White Peda](https://qualitysweetsnj.com/white-peda/)<br>*(ID 102 / SKU 36)* | `White Peda`, `Plain Peda` | `Sada Peda`, `Doodh Peda`, `Traditional Mawa Peda` | 4,720/mes *(Peda 4,400)* | `White Peda (Plain Peda) \| Classic Mawa Sweet \| Quality Sweets` | `Authentic White Peda prepared with fresh reduced milk mawa and fragrant cardamom. Pure traditional recipe without preservatives. Shipped fresh across the USA.` *(158 ch)* |
+| **6** | [Jalebi](https://qualitysweetsnj.com/jalebi/)<br>*(ID 90 / SKU 24)* | `Jalebi`, `Jilapi`, `Jalebee` | `Crispy Thin Desi Ghee Jalebi`, `Zulbia` | 27,100/mes *(Pico 40,500)* | `Fresh Jalebi \| Crispy Pure Desi Ghee Sweet \| Quality Sweets` | `Crisp spiral Jalebi made from fermented batter, fried in pure desi ghee, and dipped in saffron syrup. Zero preservatives. Handcrafted fresh in Iselin, NJ.` *(154 ch)* |
+| **7** | [Maysore Pak](https://qualitysweetsnj.com/maysore-pak/)<br>*(ID 95 / SKU 29)* | `Mysore Pak`, `Maysore Pak` | `Mysuru Paaka`, `Ghee Mysore Pak`, `Royal Besan Sweet` | 5,400/mes *(Pico 9,900)* | `Mysore Pak (Maysore Pak) \| Pure Ghee Mithai \| Quality Sweets` | `Royal Mysore Pak prepared from roasted gram flour, pure desi ghee, and sugar. Fragrant melt-in-mouth crumb with zero preservatives. Ships fresh across the USA.` *(159 ch)* |
+| **8** | [Kala Jamun](https://qualitysweetsnj.com/kala-jamun/)<br>*(ID 101 / SKU 35)* | `Kala Jamun`, `Black Jamun` | `Kalo Jam`, `Dark Khoya Gulab Jamun` | 1,600/mes *(Pico 2,400)* | `Kala Jamun (Black Jamun) \| Rich Khoya Sweet \| Quality Sweets` | `Caramelized Kala Jamun crafted from rich mawa dough and soaked in rose cardamom syrup. Firmer crust and decadent center. Zero preservatives. Ships across USA.` *(158 ch)* |
+| **9** | [Angoori Gulab Jamun](https://qualitysweetsnj.com/angoori-gulab-jamun/)<br>*(ID 128 / SKU 63)* | `Angoori Gulab Jamun`, `Angoori Jamun` | `Mini Gulab Jamun`, `Cocktail Jamun`, `Small Jamun` | ~1,000/mes | `Angoori Gulab Jamun \| Mini Saffron Syrup Jamuns \| Quality Sweets` | `Bite-sized Angoori Gulab Jamuns crafted from fresh khoya and soaked in warm rose-cardamom syrup. Perfect for parties and desserts. Shipped fresh across the USA.` *(160 ch)* |
+| **10** | [Petha](https://qualitysweetsnj.com/petha/)<br>*(ID 137 / SKU 72)* | `Petha`, `Agra Petha`, `Dry Petha` | `Candied Ash Gourd`, `Winter Melon Sweet` | 1,600/mes *(Pico 2,400)* | `Agra Petha (Dry Petha) \| Candied Ash Gourd \| Quality Sweets` | `Authentic Agra Petha made from tender winter melon simmered in aromatic sugar syrup. Translucent, delicately sweet, and fat-free. Shipped fresh across the USA.` *(159 ch)* |
+
+---
+
+## 3C. Matriz del Lote 3 (Familia de Barfis & Variedades de Khoya)
+
+| # | Producto (ID / SKU / URL) | Variantes Ortográficas | Nombres Alternativos / Culturales | Volumen EE. UU. | Page Title Optimizado | Meta Description Optimizada |
+|---|---|---|---|:---:|---|---|
+| **1** | [Khoya Pista Burfi](https://qualitysweetsnj.com/khoya-pista-burfi/)<br>*(ID 113 / SKU 48)* | `Khoya Pista Burfi`, `Pista Barfi`, `Pista Burfi` | `Pistachio Mawa Burfi`, `Green Pistachio Fudge` | ~1,000/mes | `Khoya Pista Burfi \| Pistachio Mawa Sweet \| Quality Sweets` | `Rich Khoya Pista Burfi crafted from reduced whole milk and roasted California pistachios. Spiced with cardamom. Zero preservatives. Ships fresh across the USA.` *(159 ch)* |
+| **2** | [Besan Burfi](https://qualitysweetsnj.com/besan-burfi/)<br>*(ID 110 / SKU 45)* | `Besan Burfi`, `Besan Barfi` | `Gram Flour Fudge`, `Besan Ki Barfi`, `Mohanthal Sweet` | ~1,200/mes | `Besan Burfi (Besan Barfi) \| Roasted Ghee Sweet \| Quality Sweets` | `Traditional Besan Burfi made from slow-roasted gram flour, pure desi ghee, and cardamom. Golden crumb with zero preservatives. Shipped fresh across the USA.` *(156 ch)* |
+| **3** | [Chocolate Burfee](https://qualitysweetsnj.com/chocolate-burfee/)<br>*(ID 99 / SKU 33)* | `Chocolate Burfee`, `Chocolate Burfi`, `Chocolate Barfi` | `Cocoa Mawa Burfi`, `Two Layer Chocolate Sweet` | ~900/mes | `Chocolate Burfi (Chocolate Burfee) \| Mawa Fudge \| Quality Sweets` | `Double-layered Chocolate Burfee combining rich cocoa and velvety milk khoya. Modern festive fusion with zero preservatives. Shipped fresh nationwide across USA.` *(160 ch)* |
+| **4** | [Gajar Burfi](https://qualitysweetsnj.com/gajar-burfi/)<br>*(ID 100 / SKU 34)* | `Gajar Burfi`, `Gajar Barfi`, `Carrot Burfi` | `Carrot Mawa Fudge`, `Gajar Pak Barfi` | ~300/mes | `Gajar Burfi (Carrot Barfi) \| Fresh Winter Sweet \| Quality Sweets` | `Tender Gajar Burfi made from grated carrots, reduced whole milk khoya, and pure desi ghee. Zero preservatives. Handcrafted and shipped fresh across the USA.` *(156 ch)* |
+| **5** | [Patisa](https://qualitysweetsnj.com/patisa/)<br>*(ID 96 / SKU 30)* | `Patisa`, `Soan Papdi`, `Sohan Papdi` | `Flaky Besan Patisa`, `Patisah` | 7,320/mes *(Pico 15,800)* | `Patisa (Soan Papdi) \| Flaky Layered Ghee Mithai \| Quality Sweets` | `Authentic North Indian Patisa with delicate flaky ribbons of gram flour and pure desi ghee. Cardamom-spiced with zero preservatives. Ships fresh across USA.` *(156 ch)* |
+| **6** | [Pista Pan](https://qualitysweetsnj.com/pista-pan/)<br>*(ID 89 / SKU 23)* | `Pista Pan`, `Kaju Pista Paan` | `Paan Sweet`, `Mawa Paan Mithai`, `Meetha Paan Burfi` | ~900/mes | `Pista Pan (Kaju Pista Paan) \| Refreshing Sweet \| Quality Sweets` | `Artisanal Pista Pan folded from green cashew-pistachio dough and filled with fragrant gulkand and fennel. 0 preservatives. Shipped fresh across the USA.` *(152 ch)* |
+| **7** | [Kaju Roll](https://qualitysweetsnj.com/kaju-roll/)<br>*(ID 79 / SKU 14)* | `Kaju Roll`, `Kaju Pista Roll` | `Cashew Pistachio Roll`, `Kaju Cylinders` | ~800/mes *(Pico 1,500)* | `Kaju Roll (Kaju Pista Roll) \| Cashew Nut Sweet \| Quality Sweets` | `Luxury Kaju Roll crafted with velvety ground cashew dough wrapped around a fragrant pistachio-cardamom core. Zero preservatives. Shipped fresh across the USA.` *(158 ch)* |
+| **8** | [Khoya Kalakand](https://qualitysweetsnj.com/khoya-kalakand/)<br>*(ID 132 / SKU 67)* | `Khoya Kalakand`, `Mawa Kalakand` | `Danedar Barfi`, `Grainy Milk Cake`, `Alwar Kalakand` | 3,600/mes *(Pico 8,100)* | `Khoya Kalakand \| Grainy Mawa Milk Cake Burfi \| Quality Sweets` | `Traditional Khoya Kalakand featuring a moist, grainy milk texture slow-cooked from rich mawa and green cardamom. Zero preservatives. Ships fresh across the USA.` *(160 ch)* |
+| **9** | [Coconut Jamun](https://qualitysweetsnj.com/coconut-jamun/)<br>*(ID 108 / SKU 43)* | `Coconut Jamun`, `Coconut Gulab Jamun` | `Nariyal Jamun`, `Dry Jamun with Coconut` | ~500/mes | `Coconut Jamun \| Rolled Khoya Jamun in Coconut \| Quality Sweets` | `Tender Gulab Jamuns rolled in finely grated desiccated coconut. Moist khoya center soaked in rose cardamom syrup. 0 preservatives. Ships fresh across the USA.` *(158 ch)* |
+| **10** | [Malai Jamun](https://qualitysweetsnj.com/malai-jamun/)<br>*(ID 114 / SKU 49)* | `Malai Jamun`, `Malai Gulab Jamun` | `Cream Stuffed Gulab Jamun`, `Cream Jamun` | ~600/mes | `Malai Jamun \| Cream Stuffed Gulab Jamun \| Quality Sweets` | `Golden fried Gulab Jamun sliced and filled with rich sweet malai cream and pistachios. Decadent party dessert with zero preservatives. Ships fresh across USA.` *(158 ch)* |
 
 ---
 
