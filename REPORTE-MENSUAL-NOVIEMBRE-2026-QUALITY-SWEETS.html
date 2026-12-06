@@ -121,8 +121,41 @@
       padding: 32px 36px;
     }
 
-    /* Top 4 KPI Cards */
+    /* Top KPI Cards */
+    .kpi-group-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-group-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
     .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-row-gbp {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
@@ -135,6 +168,9 @@
       border-radius: 12px;
       padding: 18px;
       position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
@@ -192,14 +228,15 @@
     .kpi-delta {
       display: inline-flex;
       align-items: center;
+      align-self: flex-start;
       gap: 2px;
       font-size: 10.5px;
       font-weight: 700;
       color: #15803d;
       background: var(--success-light);
-      padding: 1px 6px;
+      padding: 2px 7px;
       border-radius: 4px;
-      margin-top: 6px;
+      margin-top: 10px;
     }
 
     .kpi-delta.amber {
@@ -569,37 +606,11 @@
       color: #fbbf24;
     }
 
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .container {
-        box-shadow: none;
-        border: none;
-        max-width: 100%;
-        border-radius: 0;
-      }
-      .page-break {
-        page-break-before: always;
-      }
-      .panel, .kpi-card, tr, .grid-2, .grid-3, .grid-4, .task-item {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-      .tasks-page-section {
-        padding: 16px 22px;
-        box-sizing: border-box;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .kpi-row, .grid-4 {
+    @media screen and (max-width: 768px) {
+      .kpi-row, .kpi-row-gbp, .grid-4 {
         grid-template-columns: 1fr 1fr;
       }
-      .grid-2, .grid-3 {
+      .kpi-row-3, .grid-2, .grid-3 {
         grid-template-columns: 1fr;
       }
       .highlight-grid {
@@ -614,6 +625,300 @@
       }
       .meta-box {
         text-align: left;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 8mm 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .container {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+      }
+      .top-bar {
+        padding: 16px 22px !important;
+        flex-direction: row !important;
+        align-items: center !important;
+      }
+      .top-bar h1 {
+        font-size: 20px !important;
+      }
+      .content {
+        padding: 14px 18px !important;
+      }
+      .kpi-group-label {
+        font-size: 10px !important;
+        margin-bottom: 6px !important;
+      }
+      .kpi-row, .kpi-row-gbp {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+      }
+      .kpi-row-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+      }
+      .kpi-card {
+        padding: 10px 12px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .kpi-header {
+        font-size: 9.5px !important;
+        margin-bottom: 4px !important;
+      }
+      .kpi-number {
+        font-size: 21px !important;
+        margin-bottom: 4px !important;
+      }
+      .kpi-sub {
+        font-size: 9.5px !important;
+        line-height: 1.3 !important;
+      }
+      .kpi-delta {
+        font-size: 9px !important;
+        padding: 2px 5px !important;
+        margin-top: 6px !important;
+      }
+      .section-title {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+        margin-top: 14px !important;
+        margin-bottom: 8px !important;
+        font-size: 14px !important;
+      }
+      .grid-2 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+        margin-bottom: 14px !important;
+      }
+      .grid-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+      }
+      .panel {
+        padding: 11px 13px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .panel-header {
+        margin-bottom: 8px !important;
+        padding-bottom: 6px !important;
+      }
+      .panel-title {
+        font-size: 12px !important;
+      }
+      .table-responsive {
+        overflow: visible !important;
+        margin-bottom: 12px !important;
+      }
+      table {
+        width: 100% !important;
+      }
+      table th {
+        padding: 5px 7px !important;
+        font-size: 9.5px !important;
+      }
+      table td {
+        padding: 5px 7px !important;
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+      }
+      tr, .kpi-card, .grid-2, .grid-3, .grid-4, .task-item {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .funnel-list {
+        gap: 6px !important;
+      }
+      .funnel-item {
+        padding: 6px 10px !important;
+        font-size: 10.5px !important;
+      }
+      .page-break {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+      .tasks-page-section {
+        padding: 10px 14px !important;
+        box-sizing: border-box !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .tasks-header {
+        margin-bottom: 6px !important;
+        padding-bottom: 4px !important;
+      }
+      .tasks-title-group h2 {
+        font-size: 13.5px !important;
+      }
+      .tasks-title-group p {
+        font-size: 9.5px !important;
+      }
+      .tasks-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 3px 10px !important;
+      }
+      .task-item {
+        padding: 3px 6px !important;
+      }
+      .task-item-title {
+        font-size: 9.2px !important;
+      }
+      .task-check {
+        font-size: 9.2px !important;
+      }
+      .task-item-desc {
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+        padding-left: 10px !important;
+      }
+      .tasks-footer-bar {
+        margin-top: 6px !important;
+        padding-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+      .footer {
+        padding: 10px 18px !important;
+        font-size: 10px !important;
+      }
+    }
+
+    /* Lightbox / Zoom en imágenes al hacer clic */
+    .panel img {
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .panel img:hover {
+      transform: scale(1.015);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    }
+
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .img-lightbox.open {
+      display: flex;
+    }
+
+    .img-lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 94vw;
+      max-height: 82vh;
+    }
+
+    .img-lightbox-stage img {
+      max-width: 92vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      cursor: zoom-out;
+    }
+
+    .img-lightbox-caption {
+      margin-top: 14px;
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      max-width: 820px;
+    }
+
+    .img-lightbox-hint {
+      margin-top: 4px;
+      color: #94a3b8;
+      font-size: 11px;
+    }
+
+    .img-lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .img-lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .img-lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 700;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-lightbox-nav:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .img-lightbox-prev { left: 18px; }
+    .img-lightbox-next { right: 18px; }
+
+    @media print {
+      .img-lightbox {
+        display: none !important;
       }
     }
   </style>
@@ -638,128 +943,204 @@
 
     <div class="content">
 
-      <!-- TARJETAS DE RENDIMIENTO PRINCIPAL -->
+      <!-- TARJETAS DE RENDIMIENTO PRINCIPAL (WEB, E-COMMERCE & RESEÑAS) -->
+      <div class="kpi-group-label">Rendimiento Web, Tienda Online y Reputación</div>
       <div class="kpi-row">
         <div class="kpi-card highlight">
-          <div class="kpi-header">🛍️ Ventas E-commerce Online</div>
-          <div class="kpi-number">$1,827.21</div>
-          <div class="kpi-sub">
-            <strong>16 pedidos GA4</strong> • $114.20 AOV<br>
-            11 completados netos ($1,225.90) • Pausa Walk-In Diwali
+          <div>
+            <div class="kpi-header">🛍️ Ventas Tienda Online</div>
+            <div class="kpi-number">$1,827.21</div>
+            <div class="kpi-sub">
+              <strong>16 pedidos</strong> • $114.20 ticket promedio<br>
+              Octubre: $2,120.91 (19 pedidos • $111.63 prom.)
+            </div>
           </div>
-          <div class="kpi-delta">▲ +2.3% Ticket Promedio vs Oct ($111.63)</div>
-        </div>
-
-        <div class="kpi-card success">
-          <div class="kpi-header">📍 Intención Local Directa (GBP)</div>
-          <div class="kpi-number">1,014</div>
-          <div class="kpi-sub">
-            <strong>360 llamadas + 654 rutas GPS</strong><br>
-            Además 403 clics web y 123 vistas de menú
-          </div>
-          <div class="kpi-delta">▲ +39.1% vs Octubre (729 acciones)</div>
+          <div class="kpi-delta">▲ +2.3% Ticket Promedio vs Oct</div>
         </div>
 
         <div class="kpi-card blue">
-          <div class="kpi-header">🌐 Clics en Búsqueda (GSC)</div>
-          <div class="kpi-number">842</div>
-          <div class="kpi-sub">
-            <strong>31,096 impresiones en Google</strong><br>
-            Posición promedio #7.5 • CTR 2.71%
+          <div>
+            <div class="kpi-header">🌐 Clics en Google Search</div>
+            <div class="kpi-number">842</div>
+            <div class="kpi-sub">
+              <strong>31,096 impresiones</strong> • Pos. #7.5<br>
+              Octubre: 769 clics • 24,203 impresiones
+            </div>
           </div>
-          <div class="kpi-delta">▲ +9.5% Clics • +28.5% Impresiones vs Oct</div>
+          <div class="kpi-delta">▲ +9.5% Clics • +28.5% Imp. vs Oct</div>
         </div>
 
         <div class="kpi-card purple">
-          <div class="kpi-header">👥 Tráfico Web Total (GA4)</div>
-          <div class="kpi-number">2,218</div>
-          <div class="kpi-sub">
-            <strong>1,805 usuarios (+61.0%)</strong> • 6,877 vistas<br>
-            1,182 sesiones desde Google Orgánico
+          <div>
+            <div class="kpi-header">👥 Tráfico Web Total</div>
+            <div class="kpi-number">2,218</div>
+            <div class="kpi-sub">
+              <strong>1,805 usuarios (+61.0%)</strong> • 6,877 vistas<br>
+              Octubre: 1,411 sesiones • 1,121 usuarios
+            </div>
           </div>
-          <div class="kpi-delta">▲ +57.2% Sesiones (1,411 en oct)</div>
+          <div class="kpi-delta">▲ +57.2% Sesiones vs Octubre (1,411)</div>
+        </div>
+
+        <div class="kpi-card highlight">
+          <div>
+            <div class="kpi-header">⭐ Reseñas Conseguidas</div>
+            <div class="kpi-number">+4 nuevas</div>
+            <div class="kpi-sub">
+              <strong>257 reseñas totales (4.0 ★)</strong><br>
+              Octubre: +1 conseguida (253 totales)
+            </div>
+          </div>
+          <div class="kpi-delta">▲ +300% vs Oct (+1 → +4)</div>
         </div>
       </div>
 
-      <!-- HIGHLIGHT COMPARATIVO CON OCTUBRE -->
-      <div class="highlight-card">
-        <h3>🚀 Hitos y Crecimiento Destacado en Noviembre 2026</h3>
-        <ul class="highlight-grid">
-          <li>
-            <strong>Récord Absoluto en Google Business Profile (1,540 Acciones Totales):</strong> Se alcanzaron <strong>654 solicitudes de ruta</strong> (+48.3% vs oct), <strong>360 llamadas telefónicas</strong> (+25.0%), <strong>403 clics al sitio web</strong> (+36.6%) y <strong>123 vistas de menú</strong> (+83.6%), liderados por el fin de semana pico de Diwali (7 de nov: 111 rutas y 38 llamadas en un solo día).
-          </li>
-          <li>
-            <strong>Órdenes Online Sostenidas Durante Pausa Operativa de Diwali ($1,827.21 GA4):</strong> El 4–5 de noviembre se activó temporalmente el <strong>Modo Solo Walk-In</strong> (<code>TSK-02060</code>) por saturación presencial de Diwali. Aun con el checkout restringido en la semana pico, GA4 registró <strong>16 órdenes ($1,827.21)</strong> con un <strong>ticket promedio récord de $114.20 (+2.3%)</strong> y BigCommerce cerró <strong>11 pedidos netos completados ($1,225.90)</strong> tras 5 reembolsos operativos.
-          </li>
-          <li>
-            <strong>Salto en Exposición Orgánica (+28.5% Impresiones en Google):</strong> Search Console superó las <strong>31,096 impresiones</strong> (+6,893 más que en octubre) y sumó <strong>842 clics (+9.5%)</strong>, consolidando el <strong>Top #1.0–#1.9</strong> en marca y posicionando búsquedas estacionales como <em>"diwali sweets near me"</em> (#7.6).
-          </li>
-          <li>
-            <strong>Tráfico Web Multiplicado (+57.2%) & Primera Venta desde ChatGPT (GEO):</strong> GA4 creció a <strong>2,218 sesiones</strong> y <strong>1,805 usuarios (+61.0%)</strong>. El canal de <strong>Asistentes de IA (GEO)</strong> subió un <strong>+76.1%</strong> (81 sesiones, 83 atribuídas a <code>chatgpt.com</code>) y concretó su <strong>primera venta directa ($168.15)</strong>.
-          </li>
-          <li>
-            <strong>Gestión de Reseñas y Salud del Perfil GBP (257 Reseñas • 4.0 ★):</strong> La ficha alcanzó <strong>257 reseñas totales</strong> (+5 nuevas desde el ciclo de octubre), elevando la tasa de respuesta al <strong>37%</strong> (desde 0%) y llevando el puntaje de optimización en Grid My Business de <strong>67.9 a 78.7 puntos</strong>.
-          </li>
-          <li>
-            <strong>100% del Catálogo Optimizado (81 Productos) & Ruptura en Samosas (#3):</strong> Se completaron los Lotes 2 al 6 de PDP SEO (81/81 productos visibles al 100%) más las campañas de <strong>Diwali & Holi 2027</strong>, mientras <em>"samosas near me"</em> irrumpió por primera vez en el <strong>Top #3 del Local 3-Pack</strong>.
-          </li>
-        </ul>
+      <!-- TARJETAS SEPARADAS DE LLAMADAS Y PERFIL DE GOOGLE -->
+      <div class="kpi-group-label">Interacciones Directas: Llamadas y Perfil de Google (Maps)</div>
+      <div class="kpi-row-gbp">
+        <div class="kpi-card success">
+          <div>
+            <div class="kpi-header">🗺️ Rutas GPS a Tienda</div>
+            <div class="kpi-number">654</div>
+            <div class="kpi-sub">
+              <strong>Solicitudes de ruta en Google Maps</strong><br>
+              Pico récord: 111 rutas el 7 de nov (Diwali)
+            </div>
+          </div>
+          <div class="kpi-delta">▲ +48.3% vs Octubre (441)</div>
+        </div>
+
+        <div class="kpi-card highlight">
+          <div>
+            <div class="kpi-header">📞 Llamadas Totales</div>
+            <div class="kpi-number">394</div>
+            <div class="kpi-sub">
+              <strong>360 desde Google + 34 desde la Web</strong><br>
+              Promedio de 13.1 llamadas al día
+            </div>
+          </div>
+          <div class="kpi-delta">▲ +29.2% vs Octubre (305 llamadas)</div>
+        </div>
+
+        <div class="kpi-card blue">
+          <div>
+            <div class="kpi-header">🌐 Clics al Sitio Web</div>
+            <div class="kpi-number">403</div>
+            <div class="kpi-sub">
+              <strong>Visitas desde la ficha de Maps</strong><br>
+              Tráfico directo hacia qualitysweetsnj.com
+            </div>
+          </div>
+          <div class="kpi-delta">▲ +36.6% vs Octubre (295)</div>
+        </div>
+
+        <div class="kpi-card purple">
+          <div>
+            <div class="kpi-header">📋 Vistas de Menú</div>
+            <div class="kpi-number">123</div>
+            <div class="kpi-sub">
+              <strong>Consultas de carta en Google</strong><br>
+              Interés directo en menú y dulces
+            </div>
+          </div>
+          <div class="kpi-delta">▲ +83.6% vs Octubre (67)</div>
+        </div>
       </div>
 
-      <!-- SECCIÓN 1: RESUMEN EJECUTIVO -->
-      <div class="section-title">1. Resumen Ejecutivo de Rendimiento Comercial</div>
+      <!-- SECCIÓN 1: RESUMEN EJECUTIVO Y COMPARATIVA OCTUBRE VS NOVIEMBRE -->
+      <div class="section-title">1. Comparativa Mensual y Resumen Ejecutivo (Octubre vs Noviembre 2026)</div>
       <div class="table-responsive">
         <table>
           <thead>
             <tr>
               <th>Área Auditada</th>
-              <th>Métrica Registrada (Noviembre 2026)</th>
-              <th>Fuente Oficial</th>
-              <th>Interpretación Comercial Factual</th>
+              <th>Octubre 2026</th>
+              <th>Noviembre 2026</th>
+              <th>Variación</th>
+              <th>Fuente</th>
+              <th>Interpretación Comercial</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Órdenes Online & E-commerce</strong></td>
-              <td><strong>$1,827.21 (16 GA4 / 11 Netos BC)</strong></td>
-              <td><span class="pill pill-green">GA4 + BigCommerce</span></td>
-              <td>Ticket promedio subió a $114.20 (+2.3%). BigCommerce cerró 11 órdenes completadas ($1,225.90) + 5 reembolsos durante la pausa temporal Walk-In de Diwali (<code>TSK-02060</code>).</td>
+              <td><strong>Órdenes Online & Tienda Web</strong></td>
+              <td>$2,120.91<br><span style="font-size:11px;color:var(--muted);">19 pedidos • $111.63 prom.</span></td>
+              <td><strong>$1,827.21 totales</strong><br><span style="font-size:11px;color:var(--muted);">16 iniciadas / 11 netas ($1,225.90)</span></td>
+              <td><span class="pill pill-green">+2.3% Ticket</span><br><span style="font-size:10.5px;color:var(--muted);">-13.8% bruto</span></td>
+              <td><span class="pill pill-green">Tienda Online</span></td>
+              <td>Ticket promedio subió a $114.20 (+2.3%). Se completaron 11 órdenes netas + 5 reembolsos operativos durante la pausa Walk-In de Diwali (4–9 nov).</td>
             </tr>
             <tr>
-              <td><strong>Intención de Visita a Tienda Física</strong></td>
-              <td><strong>654 Solicitudes de Ruta (+48.3%)</strong></td>
-              <td><span class="pill pill-amber">Google Business Profile</span></td>
-              <td>Nuevo récord histórico absoluto (vs 441 en oct). Pico máximo de 111 rutas GPS en un solo día (sábado 7 de noviembre, fin de semana de Diwali).</td>
+              <td><strong>Rutas GPS a Tienda Física</strong></td>
+              <td>441 rutas</td>
+              <td><strong>654 rutas</strong></td>
+              <td><span class="pill pill-green">▲ +48.3%</span></td>
+              <td><span class="pill pill-amber">Google Maps</span></td>
+              <td>Nuevo récord histórico absoluto (+213 rutas más que en octubre). Pico máximo de 111 rutas GPS en un solo día (sábado 7 de noviembre, Diwali).</td>
             </tr>
             <tr>
-              <td><strong>Llamadas y Vistas de Menú GBP</strong></td>
-              <td><strong>360 Llamadas (+25%) • 123 Menú (+83.6%)</strong></td>
-              <td><span class="pill pill-amber">Google Business Profile</span></td>
-              <td>12.0 llamadas diarias promedio (vs 9.3 en oct) más 123 consultas de menú y 403 clics al sitio web (+36.6%), sumando 1,540 interacciones totales.</td>
+              <td><strong>Llamadas Telefónicas Totales</strong></td>
+              <td>305 llamadas<br><span style="font-size:11px;color:var(--muted);">288 Google + 17 Web</span></td>
+              <td><strong>394 llamadas</strong><br><span style="font-size:11px;color:var(--muted);">360 Google + 34 Web</span></td>
+              <td><span class="pill pill-green">▲ +29.2%</span></td>
+              <td><span class="pill pill-amber">Google + Sitio Web</span></td>
+              <td><strong>360 desde el Perfil de Google</strong> (+25.0%) + <strong>34 desde el Sitio Web</strong> (+100.0%), promediando 13.1 llamadas/día frente a 9.8 en octubre.</td>
             </tr>
             <tr>
-              <td><strong>Reputación & Reseñas Locales</strong></td>
-              <td><strong>257 Reseñas • 4.0 ★ • 37% Respuesta</strong></td>
-              <td><span class="pill pill-green">GBP / Grid My Business</span></td>
-              <td>Incremento neto de +5 reseñas desde octubre (252 → 257). Inicio de gestión de respuestas (0% → 37%), elevando el GMB Health Score de 67.9 a 78.7.</td>
+              <td><strong>Clics al Sitio Web desde Maps</strong></td>
+              <td>295 clics</td>
+              <td><strong>403 clics</strong></td>
+              <td><span class="pill pill-green">▲ +36.6%</span></td>
+              <td><span class="pill pill-amber">Google Maps</span></td>
+              <td>+108 visitas adicionales enviadas desde Google Maps hacia qualitysweetsnj.com, respaldadas por publicaciones semanales y fotos reales.</td>
+            </tr>
+            <tr>
+              <td><strong>Vistas de Menú en Google</strong></td>
+              <td>67 vistas</td>
+              <td><strong>123 vistas</strong></td>
+              <td><span class="pill pill-green">▲ +83.6%</span></td>
+              <td><span class="pill pill-amber">Google Maps</span></td>
+              <td>Casi el doble de consultas directas de carta dentro del perfil de Google (+56 vistas adicionales), reflejando mayor interés en comida y dulces.</td>
+            </tr>
+            <tr>
+              <td><strong>Reseñas Conseguidas & Reputación</strong></td>
+              <td>+1 conseguida (253 total)<br><span style="font-size:11px;color:var(--muted);">252→253 • 4.0 ★</span></td>
+              <td><strong>+4 conseguidas (257 total)</strong><br><span style="font-size:11px;color:var(--muted);">253→257 • 4.0 ★</span></td>
+              <td><span class="pill pill-green">▲ +300% (+1→+4)</span></td>
+              <td><span class="pill pill-green">Reseñas Google</span></td>
+              <td>Ritmo mensual 4× superior frente a octubre (+1 en oct vs +4 en nov), manteniendo el promedio estable en 4.0 ★.</td>
             </tr>
             <tr>
               <td><strong>Visibilidad en Google Search</strong></td>
-              <td><strong>842 clics (31,096 imp.)</strong></td>
-              <td><span class="pill pill-blue">Search Console API</span></td>
-              <td>Crecimiento de +28.5% en impresiones y +9.5% en clics con posición media #7.5. Consolidación #1 en marca y tracción estacional de Diwali.</td>
+              <td>769 clics<br><span style="font-size:11px;color:var(--muted);">24,203 imp. • #7.3</span></td>
+              <td><strong>842 clics</strong><br><span style="font-size:11px;color:var(--muted);">31,096 imp. • #7.5</span></td>
+              <td><span class="pill pill-green">▲ +9.5% clics</span><br><span style="font-size:10.5px;color:#15803d;font-weight:700;">+28.5% imp.</span></td>
+              <td><span class="pill pill-blue">Google Search</span></td>
+              <td>+6,893 impresiones más que en octubre y +73 clics adicionales, consolidando el Top #1 en marca y tracción estacional de Diwali.</td>
             </tr>
             <tr>
-              <td><strong>Tráfico Total en el Sitio Web</strong></td>
-              <td><strong>2,218 sesiones (1,805 usuarios)</strong></td>
-              <td><span class="pill pill-purple">Google Analytics 4</span></td>
-              <td>Salto del +57.2% en sesiones y +61.0% en usuarios frente a octubre, con 6,877 vistas de página y 1,083 sesiones de alta interacción.</td>
+              <td><strong>Tráfico Web Total</strong></td>
+              <td>1,411 sesiones<br><span style="font-size:11px;color:var(--muted);">1,121 usuarios • 5,634 vistas</span></td>
+              <td><strong>2,218 sesiones</strong><br><span style="font-size:11px;color:var(--muted);">1,805 usuarios • 6,877 vistas</span></td>
+              <td><span class="pill pill-green">▲ +57.2% ses.</span><br><span style="font-size:10.5px;color:#15803d;font-weight:700;">+61.0% usu.</span></td>
+              <td><span class="pill pill-purple">Google Analytics</span></td>
+              <td>+807 sesiones y +684 usuarios frente a octubre, con 1,083 sesiones de alta interacción (+22.8%).</td>
             </tr>
             <tr>
-              <td><strong>Catálogo PDP SEO & Festividades</strong></td>
-              <td><strong>81/81 Productos (100%) + Diwali/Holi</strong></td>
-              <td><span class="pill pill-green">Bonsai + BigCommerce</span></td>
-              <td>Cierre completo de los Lotes 2 al 6 de PDP SEO (Schema v2 + E-E-A-T), rediseño estacional de Diwali/Holi con fechas 2027 y sección <em>Festivals</em> en footer.</td>
+              <td><strong>Asistentes IA & Leads Web</strong></td>
+              <td>46 ses. IA ($0)<br><span style="font-size:11px;color:var(--muted);">5 catering + 6 contacto (11)</span></td>
+              <td><strong>81 ses. IA ($168.15)</strong><br><span style="font-size:11px;color:var(--muted);">7 catering + 9 contacto (16)</span></td>
+              <td><span class="pill pill-green">▲ +76.1% IA</span><br><span style="font-size:10.5px;color:#15803d;font-weight:700;">+45.5% leads</span></td>
+              <td><span class="pill pill-purple">Google Analytics</span></td>
+              <td>Primera compra directa atribuida a ChatGPT ($168.15) y crecimiento tanto en leads de catering (5→7, +40%) como en formularios de contacto (6→9, +50%).</td>
+            </tr>
+            <tr>
+              <td><strong>Catálogo de Productos & Festividades</strong></td>
+              <td>15 productos optimizados</td>
+              <td><strong>81/81 (100%) + Diwali/Holi</strong></td>
+              <td><span class="pill pill-green">100% Catálogo</span></td>
+              <td><span class="pill pill-green">Tienda Online</span></td>
+              <td>Optimización completa de los 81 productos visibles, renovación estacional de Diwali y Holi 2027 y enlaces en el pie de página.</td>
             </tr>
           </tbody>
         </table>
@@ -768,171 +1149,217 @@
       <!-- SECCIÓN 2: GOOGLE SEARCH CONSOLE -->
       <div class="section-title">2. Rendimiento Orgánico en Google Search Console</div>
 
-      <!-- Tabla Palabras Clave -->
-      <div class="panel" style="margin-bottom: 20px;">
-        <div class="panel-header">
-          <div class="panel-title">Términos Clave Comerciales y Posición en Google Search (Noviembre 2026)</div>
-          <span class="pill pill-blue">GSC Oficial API</span>
+      <!-- Tablas Divididas: Búsquedas de Marca (Izquierda) vs Descubrimiento (Derecha) -->
+      <div class="grid-2" style="margin-bottom: 14px; align-items: stretch;">
+        <!-- Izquierda: Búsquedas de Marca -->
+        <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between; padding: 16px;">
+          <div>
+            <div class="panel-header" style="margin-bottom: 10px; padding-bottom: 8px;">
+              <div class="panel-title" style="font-size: 13px;">🏷️ Búsquedas de Marca (Branded)</div>
+              <span class="pill pill-green">199 clics • Top #1–#2</span>
+            </div>
+            <div class="table-responsive" style="margin-bottom: 0;">
+              <table style="font-size: 11.5px;">
+                <thead>
+                  <tr>
+                    <th style="padding: 8px 9px;">Término de Marca</th>
+                    <th style="padding: 8px 7px;">Clics</th>
+                    <th style="padding: 8px 7px;">Imp.</th>
+                    <th style="padding: 8px 7px;">CTR</th>
+                    <th style="padding: 8px 7px;">Pos.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>quality sweets</strong></td>
+                    <td style="padding: 7px 7px;"><strong>108</strong></td>
+                    <td style="padding: 7px 7px;">544</td>
+                    <td style="padding: 7px 7px;">19.9%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-green">#1.9</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>quality sweets iselin nj</strong></td>
+                    <td style="padding: 7px 7px;"><strong>24</strong></td>
+                    <td style="padding: 7px 7px;">106</td>
+                    <td style="padding: 7px 7px;">22.6%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-green">#1.1</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>quality sweets menu</strong></td>
+                    <td style="padding: 7px 7px;"><strong>21</strong></td>
+                    <td style="padding: 7px 7px;">89</td>
+                    <td style="padding: 7px 7px;">23.6%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-green">#1.6</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>quality sweets edison</strong></td>
+                    <td style="padding: 7px 7px;"><strong>20</strong></td>
+                    <td style="padding: 7px 7px;">134</td>
+                    <td style="padding: 7px 7px;">14.9%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-green">#1.0</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>quality sweets nj</strong></td>
+                    <td style="padding: 7px 7px;"><strong>10</strong></td>
+                    <td style="padding: 7px 7px;">41</td>
+                    <td style="padding: 7px 7px;">24.4%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-green">#1.2</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>quality sweets - indian sweets shop</strong></td>
+                    <td style="padding: 7px 7px;"><strong>5</strong></td>
+                    <td style="padding: 7px 7px;">67</td>
+                    <td style="padding: 7px 7px;">7.5%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-green">#1.7</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>kwality sweets edison nj</strong> <span style="color:var(--muted);">(var.)</span></td>
+                    <td style="padding: 7px 7px;"><strong>4</strong></td>
+                    <td style="padding: 7px 7px;">11</td>
+                    <td style="padding: 7px 7px;">36.4%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-green">#1.0</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>kwality sweets near me</strong> <span style="color:var(--muted);">(var.)</span></td>
+                    <td style="padding: 7px 7px;"><strong>4</strong></td>
+                    <td style="padding: 7px 7px;">40</td>
+                    <td style="padding: 7px 7px;">10.0%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-green">#1.1</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>quality sweets - indian sweets shop photos</strong></td>
+                    <td style="padding: 7px 7px;"><strong>3</strong></td>
+                    <td style="padding: 7px 7px;">15</td>
+                    <td style="padding: 7px 7px;">20.0%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-green">#1.1</span></td>
+                  </tr>
+                  <tr style="background: #f0fdf4; font-weight: 700;">
+                    <td style="padding: 7px 9px;">SUBTOTAL MARCA (TOP 9)</td>
+                    <td style="padding: 7px 7px;">199</td>
+                    <td style="padding: 7px 7px;">1,047</td>
+                    <td style="padding: 7px 7px;">19.0%</td>
+                    <td style="padding: 7px 7px;">#1.0–#1.9</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.4;">
+            Dominio total en posición #1–#2 para búsquedas directas de marca y variantes frecuentes (<em>"kwality"</em>), captando tráfico de altísima intención con un CTR promedio del <strong>19.0%</strong>.
+          </div>
         </div>
-        <div class="table-responsive" style="margin-bottom: 0;">
-          <table>
-            <thead>
-              <tr>
-                <th>Término de Búsqueda (Keyword)</th>
-                <th>Clics Directos</th>
-                <th>Impresiones</th>
-                <th>CTR (%)</th>
-                <th>Posición Media</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>quality sweets</strong> (Búsqueda de Marca)</td>
-                <td><strong>108 clics</strong></td>
-                <td>544</td>
-                <td>19.9%</td>
-                <td><span class="pill pill-green">#1.9 (Top 2)</span></td>
-              </tr>
-              <tr>
-                <td><strong>quality sweets iselin nj</strong></td>
-                <td><strong>24 clics</strong></td>
-                <td>106</td>
-                <td>22.6%</td>
-                <td><span class="pill pill-green">#1.1 (Top 1)</span></td>
-              </tr>
-              <tr>
-                <td><strong>quality sweets menu</strong></td>
-                <td><strong>21 clics</strong></td>
-                <td>89</td>
-                <td>23.6%</td>
-                <td><span class="pill pill-green">#1.6 (Top 2)</span></td>
-              </tr>
-              <tr>
-                <td><strong>quality sweets edison</strong></td>
-                <td><strong>20 clics</strong></td>
-                <td>134</td>
-                <td>14.9%</td>
-                <td><span class="pill pill-green">#1.0 (Top 1)</span></td>
-              </tr>
-              <tr>
-                <td><strong>indian sweets near me</strong></td>
-                <td><strong>10 clics</strong></td>
-                <td>820</td>
-                <td>1.2%</td>
-                <td><span class="pill pill-blue">#6.1 (Top 6)</span></td>
-              </tr>
-              <tr>
-                <td><strong>quality sweets nj</strong></td>
-                <td><strong>10 clics</strong></td>
-                <td>41</td>
-                <td>24.4%</td>
-                <td><span class="pill pill-green">#1.2 (Top 1)</span></td>
-              </tr>
-              <tr>
-                <td><strong>diwali sweets near me</strong> (Estacional)</td>
-                <td><strong>5 clics</strong></td>
-                <td>163</td>
-                <td>3.1%</td>
-                <td><span class="pill pill-amber">#7.6 (Pág. 1)</span></td>
-              </tr>
-              <tr>
-                <td><strong>quality sweets - indian sweets shop</strong></td>
-                <td><strong>5 clics</strong></td>
-                <td>67</td>
-                <td>7.5%</td>
-                <td><span class="pill pill-green">#1.7 (Top 2)</span></td>
-              </tr>
-              <tr>
-                <td><strong>kwality sweets edison nj</strong> (Variante común)</td>
-                <td><strong>4 clics</strong></td>
-                <td>11</td>
-                <td>36.4%</td>
-                <td><span class="pill pill-green">#1.0 (Top 1)</span></td>
-              </tr>
-              <tr>
-                <td><strong>kwality sweets near me</strong> (Variante común)</td>
-                <td><strong>4 clics</strong></td>
-                <td>40</td>
-                <td>10.0%</td>
-                <td><span class="pill pill-green">#1.1 (Top 1)</span></td>
-              </tr>
-              <tr>
-                <td><strong>indian sweets</strong></td>
-                <td><strong>3 clics</strong></td>
-                <td>128</td>
-                <td>2.3%</td>
-                <td><span class="pill pill-blue">#6.9 (Pág. 1)</span></td>
-              </tr>
-              <tr>
-                <td><strong>indian sweets gift box usa</strong></td>
-                <td><strong>3 clics</strong></td>
-                <td>109</td>
-                <td>2.8%</td>
-                <td><span class="pill pill-amber">#11.0 (Top 11)</span></td>
-              </tr>
-              <tr>
-                <td><strong>mithai near me</strong></td>
-                <td><strong>3 clics</strong></td>
-                <td>133</td>
-                <td>2.3%</td>
-                <td><span class="pill pill-blue">#5.1 (Top 5)</span></td>
-              </tr>
-              <tr>
-                <td><strong>quality sweets - indian sweets shop photos</strong></td>
-                <td><strong>3 clics</strong></td>
-                <td>15</td>
-                <td>20.0%</td>
-                <td><span class="pill pill-green">#1.1 (Top 1)</span></td>
-              </tr>
-              <tr>
-                <td><strong>badusha sweet near me</strong></td>
-                <td><strong>2 clics</strong></td>
-                <td>6</td>
-                <td>33.3%</td>
-                <td><span class="pill pill-blue">#4.8 (Top 5)</span></td>
-              </tr>
-              <tr>
-                <td><em>Otras Consultas Long-Tail & Anonimizadas Agrupadas*</em></td>
-                <td><strong>617 clics</strong></td>
-                <td>28,690</td>
-                <td>2.2%</td>
-                <td>#7.5</td>
-              </tr>
-              <tr style="background: #f1f5f9; font-weight: 700;">
-                <td>TOTAL CONSOLIDADO GOOGLE SEARCH</td>
-                <td>842 CLICS</td>
-                <td>31,096</td>
-                <td>2.71%</td>
-                <td>#7.5 (Pág. 1)</td>
-              </tr>
-            </tbody>
-          </table>
+
+        <!-- Derecha: Búsquedas de Descubrimiento -->
+        <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between; padding: 16px;">
+          <div>
+            <div class="panel-header" style="margin-bottom: 10px; padding-bottom: 8px;">
+              <div class="panel-title" style="font-size: 13px;">🔍 Búsquedas de Descubrimiento (No-Marca)</div>
+              <span class="pill pill-blue">643 clics • Nuevos Clientes</span>
+            </div>
+            <div class="table-responsive" style="margin-bottom: 0;">
+              <table style="font-size: 11.5px;">
+                <thead>
+                  <tr>
+                    <th style="padding: 8px 9px;">Término de Descubrimiento</th>
+                    <th style="padding: 8px 7px;">Clics</th>
+                    <th style="padding: 8px 7px;">Imp.</th>
+                    <th style="padding: 8px 7px;">CTR</th>
+                    <th style="padding: 8px 7px;">Pos.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>indian sweets near me</strong></td>
+                    <td style="padding: 7px 7px;"><strong>10</strong></td>
+                    <td style="padding: 7px 7px;">820</td>
+                    <td style="padding: 7px 7px;">1.2%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-blue">#6.1</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>diwali sweets near me</strong> <span style="color:var(--muted);">(Estac.)</span></td>
+                    <td style="padding: 7px 7px;"><strong>5</strong></td>
+                    <td style="padding: 7px 7px;">163</td>
+                    <td style="padding: 7px 7px;">3.1%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-amber">#7.6</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>indian sweets</strong></td>
+                    <td style="padding: 7px 7px;"><strong>3</strong></td>
+                    <td style="padding: 7px 7px;">128</td>
+                    <td style="padding: 7px 7px;">2.3%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-blue">#6.9</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>indian sweets gift box usa</strong></td>
+                    <td style="padding: 7px 7px;"><strong>3</strong></td>
+                    <td style="padding: 7px 7px;">109</td>
+                    <td style="padding: 7px 7px;">2.8%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-amber">#11.0</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>mithai near me</strong></td>
+                    <td style="padding: 7px 7px;"><strong>3</strong></td>
+                    <td style="padding: 7px 7px;">133</td>
+                    <td style="padding: 7px 7px;">2.3%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-blue">#5.1</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><strong>badusha sweet near me</strong></td>
+                    <td style="padding: 7px 7px;"><strong>2</strong></td>
+                    <td style="padding: 7px 7px;">6</td>
+                    <td style="padding: 7px 7px;">33.3%</td>
+                    <td style="padding: 7px 7px;"><span class="pill pill-blue">#4.8</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 7px 9px;"><em>Otras Long-Tail & Anonimizadas*</em></td>
+                    <td style="padding: 7px 7px;"><strong>617</strong></td>
+                    <td style="padding: 7px 7px;">28,690</td>
+                    <td style="padding: 7px 7px;">2.2%</td>
+                    <td style="padding: 7px 7px;">#7.5</td>
+                  </tr>
+                  <tr style="background: #eff6ff; font-weight: 700;">
+                    <td style="padding: 7px 9px;">SUBTOTAL DESCUBRIMIENTO + LONG-TAIL</td>
+                    <td style="padding: 7px 7px;">643</td>
+                    <td style="padding: 7px 7px;">30,049</td>
+                    <td style="padding: 7px 7px;">2.1%</td>
+                    <td style="padding: 7px 7px;">Pág. 1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.4;">
+            * Incluye más de 1,500 consultas específicas de productos, categorías, cajas de regalo de Diwali y búsquedas en Middlesex County.
+          </div>
         </div>
-        <div style="font-size: 11px; color: var(--muted); margin-top: 8px;">
-          * El volumen de impresiones creció +28.5% respecto a octubre (31,096 vs 24,203) abarcando más de 1,500 consultas indexadas de dulces regionales, cajas de regalo de Diwali y búsquedas locales en Middlesex County.
-        </div>
+      </div>
+
+      <!-- Total Consolidado Google Search -->
+      <div style="background: var(--light-bg); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 8px; padding: 10px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px;">
+        <div><strong>TOTAL CONSOLIDADO GOOGLE SEARCH (NOVIEMBRE 2026):</strong> <strong>842 clics</strong> (+9.5% vs oct) • <strong>31,096 impresiones</strong> (+28.5% vs 24,203 en oct)</div>
+        <div><span class="pill pill-blue">CTR Global: 2.71%</span> <span class="pill pill-green">Posición Media: #7.5 (Pág. 1)</span></div>
       </div>
 
       <!-- Tabla Páginas Top -->
       <div class="panel" style="margin-bottom: 24px;">
         <div class="panel-header">
-          <div class="panel-title">Rendimiento por Páginas del Sitio (Búsqueda Orgánica GSC)</div>
-          <span class="pill pill-blue">Search Console API</span>
+          <div class="panel-title">Rendimiento por Páginas del Sitio en Google Search</div>
+          <span class="pill pill-blue">Google Search</span>
         </div>
         <div class="table-responsive" style="margin-bottom: 0;">
           <table>
             <thead>
               <tr>
                 <th>Página / Categoría</th>
-                <th>Clics GSC</th>
-                <th>Impresiones GSC</th>
-                <th>CTR GSC</th>
-                <th>Posición GSC</th>
+                <th>Clics</th>
+                <th>Impresiones</th>
+                <th>CTR</th>
+                <th>Posición</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Ficha Google Maps (<code>website_button UTM</code>)</strong></td>
+                <td><strong>Enlace desde Ficha de Google Maps</strong></td>
                 <td><strong>344</strong></td>
                 <td>8,321</td>
                 <td>4.1%</td>
@@ -995,7 +1422,7 @@
                 <td><span class="pill pill-green">#4.6 (Top 5)</span></td>
               </tr>
               <tr>
-                <td><strong>Imarti PDP (<code>/imarti/</code>)</strong></td>
+                <td><strong>Producto Imarti (<code>/imarti/</code>)</strong></td>
                 <td><strong>9</strong></td>
                 <td>830</td>
                 <td>1.1%</td>
@@ -1030,7 +1457,7 @@
                 <td><span class="pill pill-green">#3.1 (Top 4)</span></td>
               </tr>
               <tr>
-                <td><strong>Gulab Jamoon Large PDP (<code>/gulab-jamoon-large/</code>)</strong></td>
+                <td><strong>Producto Gulab Jamoon Large (<code>/gulab-jamoon-large/</code>)</strong></td>
                 <td><strong>3</strong></td>
                 <td>643</td>
                 <td>0.5%</td>
@@ -1046,40 +1473,40 @@
         <!-- Embudo E-commerce -->
         <div class="panel">
           <div class="panel-header">
-            <div class="panel-title">3. Embudo E-commerce & Órdenes Online</div>
-            <span class="pill pill-green">$1,827.21 GA4 • 11 Netos BC</span>
+            <div class="panel-title">3. Embudo de Compras y Órdenes Online</div>
+            <span class="pill pill-green">$1,827.21 totales • 11 netas</span>
           </div>
           <div class="funnel-list">
             <div class="funnel-item" style="background: #f8fafc; border-left: 3px solid #94a3b8;">
-              <span>1. Vistas de Productos (Fichas PDP)</span>
-              <span><strong>1,057 eventos</strong> (442 compradores • +16.7%)</span>
+              <span>1. Vistas de Productos en Tienda</span>
+              <span><strong>1,057 vistas</strong> (442 compradores • +16.7%)</span>
             </div>
             <div class="funnel-item" style="background: #fef3c7; color: #92400e; border-left: 3px solid #f59e0b;">
               <span>2. Añadidos al Carrito de Compra</span>
-              <span><strong>231 eventos</strong> (75 usuarios)</span>
+              <span><strong>231 veces</strong> (75 usuarios)</span>
             </div>
             <div class="funnel-item" style="background: #bae6fd; color: #0369a1; border-left: 3px solid #0ea5e9;">
               <span>3. Pasos de Checkout Iniciados</span>
-              <span><strong>66 eventos</strong> (49 usuarios)</span>
+              <span><strong>66 veces</strong> (49 usuarios)</span>
             </div>
             <div class="funnel-item" style="background: #dcfce7; color: #15803d; border-left: 3px solid #16a34a;">
               <span>4. Transacciones Completadas</span>
-              <span><strong>16 Pedidos GA4</strong> ($114.20 AOV)</span>
+              <span><strong>16 Pedidos</strong> ($114.20 ticket prom.)</span>
             </div>
           </div>
           <div style="font-size: 11px; color: var(--muted); margin-top: 10px; text-align: center;">
-            ⚡ <strong>Conversión Checkout a Venta:</strong> 24.2% (+2.1 pts vs oct) • Además se captaron <strong>16 cotizaciones de catering (+45.5%)</strong> y <strong>34 clics de llamada web (+100%)</strong>.
+            ⚡ <strong>Conversión Checkout a Venta:</strong> 24.2% (+2.1 pts vs oct) • Además se captaron <strong>7 leads de catering (+40.0%)</strong>, <strong>9 formularios de contacto (+50.0%)</strong> y <strong>34 clics de llamada web (+100%)</strong>.
           </div>
           <div class="context-box">
-            <strong>Detalle Operativo BigCommerce (Noviembre 2026):</strong> De las 16 órdenes registradas al checkout en GA4 ($1,827.21), BigCommerce cerró <strong>11 pedidos completados netos ($1,225.90 totales / $1,092.71 subtotal)</strong> y <strong>5 pedidos reembolsados ($705.95)</strong> tras activar temporalmente el <strong>Modo Solo Walk-In</strong> (<code>TSK-02060</code>, 4–5 de nov) para canalizar la alta demanda presencial de Diwali hacia tienda física. Al restablecer el flujo normal, las órdenes se reactivaron de inmediato (30 nov / 1 dic).
+            <strong>Detalle Operativo de Órdenes (Noviembre 2026):</strong> De las 16 órdenes registradas en el checkout ($1,827.21), la tienda cerró <strong>11 pedidos completados netos ($1,225.90 totales / $1,092.71 subtotal)</strong> y <strong>5 pedidos reembolsados ($705.95)</strong> tras mantener activo el <strong>Modo Solo Walk-In</strong> durante <strong>5 días y 5 horas</strong> (del <strong>4 de nov 8:56 AM al 9 de nov 2:09 PM</strong>) para canalizar la alta demanda presencial de Diwali hacia tienda física. Al reactivar la tienda online el 9 de noviembre, las compras se reanudaron desde el 10 de noviembre.
           </div>
         </div>
 
-        <!-- Canales de Adquisición GA4 -->
+        <!-- Canales de Adquisición -->
         <div class="panel">
           <div class="panel-header">
-            <div class="panel-title">4. Fuentes de Adquisición de Tráfico (GA4)</div>
-            <span class="pill pill-blue">Google Analytics 4</span>
+            <div class="panel-title">4. Fuentes de Adquisición de Tráfico</div>
+            <span class="pill pill-blue">Google Analytics</span>
           </div>
           <div class="table-responsive" style="margin-bottom: 12px;">
             <table>
@@ -1108,7 +1535,7 @@
                   <td>77.6%</td>
                 </tr>
                 <tr>
-                  <td><strong>Asistentes de IA (GEO)</strong></td>
+                  <td><strong>Asistentes de IA (ChatGPT)</strong></td>
                   <td>72 (4%)</td>
                   <td>81 (4%)</td>
                   <td>1m 57s</td>
@@ -1125,7 +1552,134 @@
             </table>
           </div>
           <div style="font-size: 11.5px; color: var(--slate); background: var(--light-bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; line-height: 1.45;">
-            🤖 <strong>Hito en Canal GEO (IA):</strong> Las sesiones desde Asistentes de IA crecieron <strong>+76.1%</strong> (de 46 a 81, con 83 sesiones originadas en <code>chatgpt.com</code>) y lograron su <strong>primera compra directa atribuida por $168.15</strong>, sumándose a las 11 compras de Google Orgánico ($1,315.24) y 4 de Directo ($343.82).
+            🤖 <strong>Hito en Asistentes de IA:</strong> Las visitas desde recomendaciones de IA crecieron <strong>+76.1%</strong> (de 46 a 81 sesiones) y lograron su <strong>primera compra directa por $168.15</strong>, sumándose a las 11 compras de Google Orgánico ($1,315.24) y 4 de Directo ($343.82).
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 4A: ÓRDENES POR FUENTE Y LEADS (CATERING VS CONTACTO) -->
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <!-- Izquierda: Órdenes por Fuente -->
+        <div class="panel" style="border-top: 3px solid var(--success);">
+          <div class="panel-header">
+            <div class="panel-title">🛍️ Órdenes Online por Fuente de Tráfico</div>
+            <span class="pill pill-green">16 órdenes • 11 netas</span>
+          </div>
+          <div class="table-responsive" style="margin-bottom: 10px;">
+            <table style="font-size: 11.5px;">
+              <thead>
+                <tr>
+                  <th style="padding: 8px 9px;">Fuente de Tráfico</th>
+                  <th style="padding: 8px 7px;">Órdenes Nov</th>
+                  <th style="padding: 8px 7px;">Monto Nov</th>
+                  <th style="padding: 8px 7px;">Octubre</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 7px 9px;"><strong>Google Search Orgánico</strong></td>
+                  <td style="padding: 7px 7px;"><strong>6 órdenes</strong></td>
+                  <td style="padding: 7px 7px;"><strong>$798.89</strong></td>
+                  <td style="padding: 7px 7px;">6 ($572.51)</td>
+                </tr>
+                <tr>
+                  <td style="padding: 7px 9px;"><strong>Perfil de Google (Maps)</strong></td>
+                  <td style="padding: 7px 7px;"><strong>5 órdenes</strong></td>
+                  <td style="padding: 7px 7px;"><strong>$516.35</strong></td>
+                  <td style="padding: 7px 7px;">8 ($972.51)</td>
+                </tr>
+                <tr>
+                  <td style="padding: 7px 9px;"><strong>Tráfico Directo</strong></td>
+                  <td style="padding: 7px 7px;"><strong>4 órdenes</strong></td>
+                  <td style="padding: 7px 7px;"><strong>$343.82</strong></td>
+                  <td style="padding: 7px 7px;">5 ($575.89)</td>
+                </tr>
+                <tr>
+                  <td style="padding: 7px 9px;"><strong>Asistentes IA (ChatGPT)</strong></td>
+                  <td style="padding: 7px 7px;"><strong>1 orden ⭐</strong></td>
+                  <td style="padding: 7px 7px;"><strong>$168.15</strong></td>
+                  <td style="padding: 7px 7px;">0 ($0.00)</td>
+                </tr>
+                <tr style="background: #f0fdf4; font-weight: 700;">
+                  <td style="padding: 7px 9px;">TOTAL ÓRDENES EN WEB (NOV)</td>
+                  <td style="padding: 7px 7px;">16 órdenes</td>
+                  <td style="padding: 7px 7px;">$1,827.21</td>
+                  <td style="padding: 7px 7px;">19 ($2,120.91)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="font-size: 11px; color: var(--slate); background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; line-height: 1.4;">
+            <strong>Cierre neto en tienda:</strong> <strong>11 órdenes completadas ($1,225.90)</strong> + 5 reembolsadas ($705.95) por pausa Walk-In de Diwali. El ingreso orgánico en Google Search subió <strong>+39.5%</strong> ($572.51 → $798.89) y ChatGPT cerró su primera venta.
+          </div>
+        </div>
+
+        <!-- Derecha: Leads de Catering y Formularios de Contacto -->
+        <div class="panel" style="border-top: 3px solid var(--purple); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="panel-header">
+              <div class="panel-title">📋 Leads de Catering y Formularios de Contacto</div>
+              <span class="pill pill-purple">16 Leads Totales (+45.5%)</span>
+            </div>
+            <div class="grid-2" style="gap: 10px; margin-bottom: 12px;">
+              <div class="mini-stat" style="border-left: 3px solid var(--primary);">
+                <div class="mini-stat-label">Leads de Catering (<code>/catering/</code>)</div>
+                <div class="mini-stat-val">7 <span style="font-size:13px;font-weight:600;color:#15803d;">(+40.0%)</span></div>
+                <div class="mini-stat-note">Octubre: <strong>5</strong> → Nov: <strong>7</strong> completados<br>+ 8 solicitudes iniciadas</div>
+              </div>
+              <div class="mini-stat" style="border-left: 3px solid var(--blue);">
+                <div class="mini-stat-label">Formularios Contacto (<code>/contact-us/</code>)</div>
+                <div class="mini-stat-val">9 <span style="font-size:13px;font-weight:600;color:#15803d;">(+50.0%)</span></div>
+                <div class="mini-stat-note">Octubre: <strong>6</strong> → Nov: <strong>9</strong> envíos<br>Desde página de contacto</div>
+              </div>
+            </div>
+            <div class="table-responsive" style="margin-bottom: 10px;">
+              <table style="font-size: 11.5px;">
+                <thead>
+                  <tr>
+                    <th style="padding: 7px 9px;">Tipo de Formulario & Fuente</th>
+                    <th style="padding: 7px 7px;">Noviembre</th>
+                    <th style="padding: 7px 7px;">Octubre</th>
+                    <th style="padding: 7px 7px;">Var.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding: 6px 9px;"><strong>Catering — Google Search Orgánico</strong></td>
+                    <td style="padding: 6px 7px;"><strong>4 leads</strong></td>
+                    <td style="padding: 6px 7px;">2 leads</td>
+                    <td style="padding: 6px 7px;"><span class="pill pill-green">+100%</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 6px 9px;"><strong>Catering — Perfil de Google (Maps)</strong></td>
+                    <td style="padding: 6px 7px;"><strong>2 leads</strong></td>
+                    <td style="padding: 6px 7px;">3 leads</td>
+                    <td style="padding: 6px 7px;">-33%</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 6px 9px;"><strong>Catering — ChatGPT (IA)</strong></td>
+                    <td style="padding: 6px 7px;"><strong>1 lead ⭐</strong></td>
+                    <td style="padding: 6px 7px;">0 leads</td>
+                    <td style="padding: 6px 7px;"><span class="pill pill-purple">Nuevo</span></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 6px 9px;"><strong>Contacto (<code>/contact-us/</code>) — Directo</strong></td>
+                    <td style="padding: 6px 7px;"><strong>9 envíos</strong></td>
+                    <td style="padding: 6px 7px;">6 envíos</td>
+                    <td style="padding: 6px 7px;"><span class="pill pill-green">+50.0%</span></td>
+                  </tr>
+                  <tr style="background: #f5f3ff; font-weight: 700;">
+                    <td style="padding: 6px 9px;">TOTAL LEADS CAPTURADOS</td>
+                    <td style="padding: 6px 7px;">16 leads</td>
+                    <td style="padding: 6px 7px;">11 leads</td>
+                    <td style="padding: 6px 7px;">+45.5%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div style="font-size: 11px; color: var(--slate); background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; line-height: 1.4;">
+            Resumen medido en Google Analytics: <strong>7 cotizaciones en <code>/catering/</code></strong> (100% desde Orgánico, Google Maps e IA) + <strong>9 formularios enviados en <code>/contact-us/</code></strong>.
           </div>
         </div>
       </div>
@@ -1133,29 +1687,19 @@
       <!-- SECCIÓN 4B: REPUTACIÓN LOCAL & RESEÑAS (GOOGLE REVIEWS) -->
       <div class="panel" style="margin-bottom: 24px; border-top: 3px solid var(--amber);">
         <div class="panel-header">
-          <div class="panel-title">⭐ Reputación Local y Gestión de Reseñas (Google Reviews & Salud GBP)</div>
-          <span class="pill pill-amber">GBP + Grid My Business</span>
+          <div class="panel-title">⭐ Reputación Local y Reseñas Conseguidas (Octubre vs Noviembre)</div>
+          <span class="pill pill-amber">Reseñas Google</span>
         </div>
-        <div class="grid-4">
+        <div class="grid-2" style="margin-bottom: 16px;">
           <div class="mini-stat">
-            <div class="mini-stat-label">Reseñas Totales</div>
-            <div class="mini-stat-val">257</div>
-            <div class="mini-stat-note"><strong>+5 nuevas</strong> vs oct (252 → 255 → 257)</div>
+            <div class="mini-stat-label">Reseñas Conseguidas (Nov)</div>
+            <div class="mini-stat-val">+4 nuevas</div>
+            <div class="mini-stat-note">Oct: <strong>+1</strong> (252→253) • Nov: <strong>+4</strong> (253→257)</div>
           </div>
           <div class="mini-stat">
-            <div class="mini-stat-label">Calificación Media</div>
-            <div class="mini-stat-val">4.0 ★</div>
-            <div class="mini-stat-note">Estable ante el pico de Diwali</div>
-          </div>
-          <div class="mini-stat">
-            <div class="mini-stat-label">Tasa de Respuesta</div>
-            <div class="mini-stat-val">37%</div>
-            <div class="mini-stat-note">Subió desde <strong>0% en octubre</strong></div>
-          </div>
-          <div class="mini-stat">
-            <div class="mini-stat-label">GMB Health Score</div>
-            <div class="mini-stat-val">78.7</div>
-            <div class="mini-stat-note">Subió +10.8 pts (67.9 → 71.3 → 78.7)</div>
+            <div class="mini-stat-label">Total Acumulado & Rating</div>
+            <div class="mini-stat-val">257 • 4.0 ★</div>
+            <div class="mini-stat-note">Octubre: <strong>253 (4.0 ★)</strong> → Nov: <strong>257 (4.0 ★)</strong></div>
           </div>
         </div>
         <div class="grid-2" style="margin-bottom: 0; gap: 14px;">
@@ -1163,22 +1707,23 @@
             <strong>📊 Diagnóstico de Sentimiento & Aspectos (Auditoría Reviews):</strong> Sentimiento histórico <strong>58% Positivo</strong> / 12% Neutral / 30% Negativo. Las dimensiones mejor valoradas son <strong>Confianza (3.72/5)</strong>, <strong>Experiencia (3.57/5)</strong> y <strong>Calidad de Dulces (3.39/5)</strong>, destacando elogios a dulces bengalíes frescos, Rasmalai, Kaju Katli y Barfis.
           </div>
           <div style="font-size: 11.5px; color: var(--slate); background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 12px; line-height: 1.45;">
-            <strong>🎯 Plan de Aceleración de Reseñas (Diciembre 2026):</strong> Aunque responder al 37% de reseñas recientes impulsó el puntaje del perfil a 78.7, aún resta un <strong>63% pendiente de respuesta</strong>. Prioridad inmediata: alcanzar 100% de respuestas y desplegar QR de reseña 5★ en mostrador y empaques para escalar el rating de <strong>4.0 ★ hacia 4.3 ★+</strong>.
+            <strong>🎯 Plan de Aceleración de Reseñas (Diciembre 2026):</strong> Prioridad inmediata para continuar escalando el ritmo de captación: mantener respuesta activa a cada reseña nueva y desplegar tarjetas con código QR directo en mostrador y empaques para impulsar el rating de <strong>4.0 ★ hacia 4.3 ★+</strong>.
           </div>
         </div>
       </div>
 
       <!-- SECCIÓN 5: GOOGLE BUSINESS PROFILE VISUAL INSIGHTS -->
-      <div class="section-title">5. Rendimiento en Google Business Profile (Métricas Oficiales)</div>
+      <div class="page-break"></div>
+      <div class="section-title">5. Rendimiento en Perfil de Google / Google Maps (Métricas Oficiales)</div>
       <p style="font-size: 13px; color: var(--slate); margin-bottom: 16px; line-height: 1.5;">
-        Datos oficiales auditados del panel de Google Business Profile del período Julio – Diciembre 2026. En noviembre 2026 se superaron todos los récords previos con <strong>1,540 acciones locales directas</strong> (<strong>+41.2%</strong> frente al ciclo anterior).
+        Datos oficiales del panel de Google Business Profile del período Julio – Diciembre 2026. En noviembre 2026 se superaron todos los récords previos con <strong>1,540 acciones locales directas</strong> (<strong>+41.2%</strong> frente al ciclo anterior).
       </p>
 
       <div class="grid-2">
         <!-- Gráfica Rutas -->
         <div class="panel">
           <div class="panel-header" style="padding: 8px 12px;">
-            <div class="panel-title" style="font-size: 12px;">🗺️ Rutas (Direction Requests)</div>
+            <div class="panel-title" style="font-size: 12px;">🗺️ Rutas GPS (Solicitudes de Dirección)</div>
             <span class="pill pill-amber">654 en Noviembre (+48.3%)</span>
           </div>
           <div style="padding: 6px; text-align: center;">
@@ -1220,13 +1765,13 @@
         <!-- Gráfica Menú -->
         <div class="panel">
           <div class="panel-header" style="padding: 8px 12px;">
-            <div class="panel-title" style="font-size: 12px;">📋 Vistas de Menú en GBP</div>
+            <div class="panel-title" style="font-size: 12px;">📋 Vistas de Menú en Google</div>
             <span class="pill pill-purple">123 en Noviembre (+83.6%)</span>
           </div>
           <div style="padding: 6px; text-align: center;">
             <img src="./assets/reporte-noviembre-2026/gbp-menu-views-november-2026.png" alt="Vistas de Menú Google Business Profile Noviembre 2026" style="width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border);">
             <div style="font-size: 11px; color: var(--muted); margin-top: 6px; text-align: left; line-height: 1.35;">
-              ⚡ <strong>Exploración de Carta To-Go:</strong> 123 personas consultaron el menú dentro del perfil (vs 67 en octubre), casi duplicando el interés en comida y dulces.
+              ⚡ <strong>Exploración de Carta To-Go:</strong> 123 personas consultaron el menú dentro del perfil de Google (vs 67 en octubre), casi duplicando el interés en comida y dulces.
             </div>
           </div>
         </div>
@@ -1234,23 +1779,23 @@
 
       <!-- SECCIÓN 6: AUDITORÍA VISUAL GEO-GRID EN GOOGLE MAPS -->
       <div class="page-break"></div>
-      <div class="section-title" style="margin-top: 32px;">6. Auditoría Visual de Cobertura Local (Mapas Comparativos Geo-Grid)</div>
+      <div class="section-title" style="margin-top: 32px;">6. Cobertura Local en Google Maps (Mapas Comparativos por Zona)</div>
 
       <p style="font-size: 13px; color: var(--slate); margin-bottom: 20px; line-height: 1.5;">
-        Mapas de calor oficiales extraídos de <strong>Grid My Business</strong> comparando el punto de partida histórico frente al corte auditado el <strong>4 de diciembre de 2026</strong>. Los círculos verdes con números (<strong>1, 2, 3</strong>) confirman presencia directa en el <strong>Local 3-Pack de Google Maps</strong>.
+        Mapas comparativos oficiales de posicionamiento en Google Maps frente al corte auditado el <strong>4 de diciembre de 2026</strong>. Los círculos verdes con números (<strong>1, 2, 3</strong>) confirman presencia directa en los <strong>3 primeros resultados de Google Maps</strong>.
       </p>
 
       <div class="grid-2">
         <!-- Mapa 1: indian sweets shop near me -->
         <div class="panel">
           <div class="panel-header" style="padding: 8px 12px;">
-            <div class="panel-title" style="font-size: 12px;">1. "indian sweets shop near me" (Radio 4mi • 7x7)</div>
-            <span class="pill pill-green">48/48 en 3-Pack (#1.21)</span>
+            <div class="panel-title" style="font-size: 12px;">1. "indian sweets shop near me" (Radio 4mi)</div>
+            <span class="pill pill-green">48/48 en Top 3 (#1.21)</span>
           </div>
           <div style="padding: 8px 10px; background: #ffffff; text-align: center;">
-            <img src="./assets/reporte-noviembre-2026/geogrid-indian-sweets-shop-near-me.png" alt="Geo-Grid indian sweets shop near me" style="max-height: 210px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid var(--border);">
+            <img src="./assets/reporte-noviembre-2026/geogrid-indian-sweets-shop-near-me.png" alt="Mapa Google Maps indian sweets shop near me" style="max-height: 210px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid var(--border);">
             <div style="font-size: 10.5px; color: var(--muted); margin-top: 6px; text-align: left; line-height: 1.35;">
-              ⚡ <strong>Dominio Total (19 Sep vs 4 Dic):</strong> <strong>40 de 48 pines en posición #1 absoluto</strong> (y 100% en el Local 3-Pack, promedio #1.21), consolidando el liderazgo en Edison, Iselin, Woodbridge, Colonia y Perth Amboy.
+              ⚡ <strong>Dominio Total (19 Sep vs 4 Dic):</strong> <strong>40 de 48 zonas en posición #1 absoluto</strong> (y 100% en el Top 3 de Google Maps, promedio #1.21), consolidando el liderazgo en Edison, Iselin, Woodbridge, Colonia y Perth Amboy.
             </div>
           </div>
         </div>
@@ -1258,13 +1803,13 @@
         <!-- Mapa 2: bengali sweets -->
         <div class="panel">
           <div class="panel-header" style="padding: 8px 12px;">
-            <div class="panel-title" style="font-size: 12px;">2. "bengali sweets" (Radio 4mi • 7x7)</div>
+            <div class="panel-title" style="font-size: 12px;">2. "bengali sweets" (Radio 4mi)</div>
             <span class="pill pill-green">49/49 en Top 2 (#1.20)</span>
           </div>
           <div style="padding: 8px 10px; background: #ffffff; text-align: center;">
-            <img src="./assets/reporte-noviembre-2026/geogrid-bengali-sweets.png" alt="Geo-Grid bengali sweets" style="max-height: 210px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid var(--border);">
+            <img src="./assets/reporte-noviembre-2026/geogrid-bengali-sweets.png" alt="Mapa Google Maps bengali sweets" style="max-height: 210px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid var(--border);">
             <div style="font-size: 10.5px; color: var(--muted); margin-top: 6px; text-align: left; line-height: 1.35;">
-              ⚡ <strong>Monopolio de Categoría (19 Sep vs 4 Dic):</strong> <strong>39 pines en #1 y 10 en #2</strong> (49/49 en Top 2, promedio #1.20). Referente indiscutible para Rasgulla, Sandesh, Chum Chum y Kalakand en todo Middlesex County.
+              ⚡ <strong>Liderazgo de Categoría (19 Sep vs 4 Dic):</strong> <strong>39 zonas en #1 y 10 en #2</strong> (49/49 en Top 2, promedio #1.20). Referente indiscutible para Rasgulla, Sandesh, Chum Chum y Kalakand en todo Middlesex County.
             </div>
           </div>
         </div>
@@ -1276,13 +1821,13 @@
         <!-- Mapa 3: indian sweets near me -->
         <div class="panel">
           <div class="panel-header" style="padding: 8px 12px;">
-            <div class="panel-title" style="font-size: 12px;">3. "indian sweets near me" (Radio Amplio 7.8mi • 7x7)</div>
-            <span class="pill pill-green">92.7% en Local 3-Pack</span>
+            <div class="panel-title" style="font-size: 12px;">3. "indian sweets near me" (Radio Amplio 7.8mi)</div>
+            <span class="pill pill-green">92.7% en Top 3</span>
           </div>
           <div style="padding: 8px 10px; background: #ffffff; text-align: center;">
-            <img src="./assets/reporte-noviembre-2026/geogrid-indian-sweets-near-me.png" alt="Geo-Grid indian sweets near me" style="max-height: 210px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid var(--border);">
+            <img src="./assets/reporte-noviembre-2026/geogrid-indian-sweets-near-me.png" alt="Mapa Google Maps indian sweets near me" style="max-height: 210px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid var(--border);">
             <div style="font-size: 10.5px; color: var(--muted); margin-top: 6px; text-align: left; line-height: 1.35;">
-              ⚡ <strong>Expansión Masiva (19 Ago vs 4 Dic):</strong> De una cuadrícula casi en rojo (>20) a <strong>38 de 41 pines en Local 3-Pack (promedio #3.07)</strong>, conquistando posiciones #1–#3 hasta Metuchen, Edison, Clark y Plainfield.
+              ⚡ <strong>Expansión Masiva (19 Ago vs 4 Dic):</strong> De una zona casi sin visibilidad a <strong>38 de 41 puntos en el Top 3 (promedio #3.07)</strong>, conquistando posiciones #1–#3 hasta Metuchen, Edison, Clark y Plainfield.
             </div>
           </div>
         </div>
@@ -1290,13 +1835,13 @@
         <!-- Mapa 4: jalebi near me -->
         <div class="panel">
           <div class="panel-header" style="padding: 8px 12px;">
-            <div class="panel-title" style="font-size: 12px;">4. "jalebi near me" (Radio Amplio 8.4mi • 7x7)</div>
-            <span class="pill pill-green">40/42 Pines Rankeados</span>
+            <div class="panel-title" style="font-size: 12px;">4. "jalebi near me" (Radio Amplio 8.4mi)</div>
+            <span class="pill pill-green">40/42 Zonas Visibles</span>
           </div>
           <div style="padding: 8px 10px; background: #ffffff; text-align: center;">
-            <img src="./assets/reporte-noviembre-2026/geogrid-jalebi-near-me.png" alt="Geo-Grid jalebi near me" style="max-height: 210px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid var(--border);">
+            <img src="./assets/reporte-noviembre-2026/geogrid-jalebi-near-me.png" alt="Mapa Google Maps jalebi near me" style="max-height: 210px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid var(--border);">
             <div style="font-size: 10.5px; color: var(--muted); margin-top: 6px; text-align: left; line-height: 1.35;">
-              ⚡ <strong>Crecimiento Sostenido (3 Oct vs 4 Dic):</strong> Consolidación del <strong>#1 en el corredor central</strong> y <strong>14 pines en Local 3-Pack</strong> (40 de 42 pines visibles en Top 20, promedio #7.24).
+              ⚡ <strong>Crecimiento Sostenido (3 Oct vs 4 Dic):</strong> Consolidación del <strong>#1 en el corredor central</strong> y <strong>14 zonas en el Top 3</strong> (40 de 42 zonas visibles en Top 20, promedio #7.24).
             </div>
           </div>
         </div>
@@ -1306,26 +1851,26 @@
         <!-- Mapa 5: samosas near me -->
         <div class="panel">
           <div class="panel-header" style="padding: 8px 12px;">
-            <div class="panel-title" style="font-size: 12px;">5. "samosas near me" (Radio 4.1mi • Local 3-Pack)</div>
-            <span class="pill pill-green">¡Ruptura al Top #3!</span>
+            <div class="panel-title" style="font-size: 12px;">5. "samosas near me" (Radio 4.1mi)</div>
+            <span class="pill pill-green">¡Entrada al Top #3!</span>
           </div>
           <div style="padding: 8px 10px; background: #ffffff; text-align: center;">
-            <img src="./assets/reporte-noviembre-2026/geogrid-samosas-near-me.png" alt="Geo-Grid samosas near me" style="max-height: 210px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid var(--border);">
+            <img src="./assets/reporte-noviembre-2026/geogrid-samosas-near-me.png" alt="Mapa Google Maps samosas near me" style="max-height: 210px; width: 100%; object-fit: contain; border-radius: 6px; border: 1px solid var(--border);">
             <div style="font-size: 10.5px; color: var(--muted); margin-top: 6px; text-align: left; line-height: 1.35;">
-              ⚡ <strong>Hito en Snacks (3 Nov vs 4 Dic):</strong> Pasó de 0 apariciones (100% X en rojo el 3 de nov) a irrumpir oficialmente en el <strong>Top #3 del Local 3-Pack en el epicentro de Iselin/Oak Tree Rd</strong>, además de rankear en 6 pines del Local Finder (#13–#20).
+              ⚡ <strong>Hito en Snacks (3 Nov vs 4 Dic):</strong> Pasó de 0 apariciones el 3 de nov a entrar oficialmente al <strong>Top #3 de Google Maps en el epicentro de Iselin/Oak Tree Rd</strong>, además de posicionarse en 6 zonas cercanas (#13–#20).
             </div>
           </div>
         </div>
 
-        <!-- Tarjeta 6: Cobertura Snacks & Próximo Objetivo GBP -->
+        <!-- Tarjeta 6: Cobertura Snacks & Próximo Objetivo -->
         <div class="panel" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div class="panel-header" style="padding: 8px 12px;">
-              <div class="panel-title" style="font-size: 12px;">6. Expansión Chaat & Street Food (Escaneo API 4 Dic)</div>
-              <span class="pill pill-amber">Foco Diciembre (TSK-02467)</span>
+              <div class="panel-title" style="font-size: 12px;">6. Expansión en Chaat & Comida Caliente (4 Dic)</div>
+              <span class="pill pill-amber">Foco Diciembre</span>
             </div>
             <div style="font-size: 12px; color: var(--slate); line-height: 1.5; margin-bottom: 12px;">
-              Además de la entrada de <strong>Samosas al Top #3 del Local 3-Pack</strong>, el escaneo del 4 de diciembre confirma avance inicial en términos de comida caliente y snacks en el nodo central de Oak Tree Rd:
+              Además de la entrada de <strong>Samosas al Top #3</strong>, la medición del 4 de diciembre confirma avance inicial en búsquedas de comida caliente y snacks en el centro de Oak Tree Rd:
             </div>
             <div class="funnel-list">
               <div class="funnel-item" style="background: #f0fdf4; border-left: 3px solid #16a34a;">
@@ -1334,16 +1879,16 @@
               </div>
               <div class="funnel-item" style="background: #f8fafc; border-left: 3px solid #0284c7;">
                 <span><code>chaat near me</code> (4.0mi)</span>
-                <span><strong>#14 nodo central</strong> (1er pin activo)</span>
+                <span><strong>#14 nodo central</strong> (1ra aparición)</span>
               </div>
               <div class="funnel-item" style="background: #f8fafc; border-left: 3px solid #0284c7;">
                 <span><code>samosa chaat near me</code> (4.0mi)</span>
-                <span><strong>#14 nodo central</strong> (1er pin activo)</span>
+                <span><strong>#14 nodo central</strong> (1ra aparición)</span>
               </div>
             </div>
           </div>
           <div class="context-box" style="margin-top: 12px;">
-            <strong>Próxima Palanca Inmediata (Bonsai <code>TSK-02467</code> / <code>TSK-02056</code>):</strong> Cargar productos de restaurante (Samosas, Samosa Chaat, Pani Puri, Chole Bhatura) en el módulo de Productos de GBP y completar descripciones de snacks para expandir ese pin #3 central hacia toda la cuadrícula 7x7.
+            <strong>Próximo Paso Inmediato (Diciembre 2026):</strong> Cargar productos de restaurante (Samosas, Samosa Chaat, Pani Puri, Chole Bhatura) en el catálogo del Perfil de Google y completar descripciones de snacks para expandir ese puesto #3 central hacia toda el área local.
           </div>
         </div>
       </div>
@@ -1352,24 +1897,24 @@
 
     <!-- FOOTER -->
     <div class="footer">
-      <div>Quality Sweets • 1384 Oak Tree Rd, Iselin, NJ 08830 • Reporte Analítico Factual (Noviembre 2026)</div>
-      <div>Datos certificados de Google Analytics 4, Search Console, BigCommerce, Bonsai y Grid My Business</div>
+      <div>Quality Sweets • 1384 Oak Tree Rd, Iselin, NJ 08830 • Reporte Ejecutivo (Noviembre 2026)</div>
+      <div>Datos verificados de Google Analytics, Google Search, Tienda Online y Perfil de Google</div>
     </div>
 
-    <!-- SECCIÓN 7: REGISTRO DE TAREAS Y ACCIONES TÉCNICAS (BONSAI) -->
+    <!-- SECCIÓN 7: REGISTRO DE MEJORAS Y ACCIONES EJECUTADAS -->
     <div class="page-break"></div>
     <div class="tasks-page-section">
       <div class="tasks-header">
         <div class="tasks-title-group">
           <h2>
-            <span style="color: #fbbf24;">■</span> 7. Registro Oficial de Optimizaciones Técnicas y Operativas Ejecutadas
+            <span style="color: #fbbf24;">■</span> 7. Registro de Mejoras Técnicas y Acciones Ejecutadas
           </h2>
           <p>
-            Consolidación de tareas completadas en Bonsai y Google Business Profile (5 de Noviembre al 4 de Diciembre de 2026, con despliegue masivo del 21 de Noviembre al 4 de Diciembre): cierre 100% del catálogo PDP SEO (Lotes 2–6), campañas estacionales Diwali & Holi 2027, operación Walk-In y gestión GBP.
+            Resumen de mejoras completadas en el sitio web, catálogo y Perfil de Google durante el ciclo mensual: cierre al 100% de la optimización de productos, renovación de páginas festivas de Diwali y Holi 2027, operación Walk-In y posicionamiento local.
           </p>
         </div>
         <div class="tasks-badge">
-          46 Acciones Certificadas en Bonsai & GBP
+          Catálogo 100% Optimizado + Gestión Local
         </div>
       </div>
 
@@ -1380,77 +1925,77 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Optimización Maestra de Páginas de Producto — 100% Catálogo (TSK-01871)</span>
+              <span>Optimización Completa del Catálogo Online — 100% de Productos</span>
             </div>
             <div class="task-item-desc">
-              Cierre integral del proyecto PDP SEO completando los 81 productos visibles del catálogo con metadatos exactos, guía E-E-A-T, FAQs y Schema.org JSON-LD v2 (28 nov).
+              Cierre total de la optimización SEO en los 81 productos visibles de la tienda con títulos, descripciones detalladas, preguntas frecuentes y datos estructurados para Google (28 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Modo Solo Walk-In & Banner Informativo Alta Demanda Diwali (TSK-02060)</span>
+              <span>Modo Solo Walk-In & Banner Informativo para Diwali</span>
             </div>
             <div class="task-item-desc">
-              Despliegue temporal de pausa controlada de órdenes online y barra de aviso en tienda para canalizar el volumen presencial de Diwali sin colapsar entregas (5 nov).
+              Pausa controlada de órdenes online y barra de aviso en tienda activa durante 5 días y 5 horas (del 4 nov 8:56 AM al 9 nov 2:09 PM) para atender el pico presencial de Diwali.
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Optimizar PDP SEO de Badana (ID 134) y Rewdi (ID 165) (TSK-02373)</span>
+              <span>Optimización SEO de Badana y Rewdi (Dulces Tradicionales)</span>
             </div>
             <div class="task-item-desc">
-              Optimización final de los dos productos visibles restantes de Traditional Mithai, verificados en vivo con HTTP 200, 300+ palabras y Schema v2 (28 nov).
+              Optimización final de las últimas dos fichas de Mithai Tradicional, verificadas activas en el sitio con contenido completo y formato enriquecido (28 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Agregar Rango de Fechas 2027 (NJ) en Páginas de Holi y Diwali (TSK-02372)</span>
+              <span>Actualización de Fechas 2027 (NJ) en Páginas de Holi y Diwali</span>
             </div>
             <div class="task-item-desc">
-              Actualización de fechas oficiales para Nueva Jersey / Edison en el hero de Holi (21–22 Mar 2027) y Diwali (26–30 Oct 2027) para capturar búsquedas anticipadas (28 nov).
+              Publicación de fechas oficiales para Nueva Jersey / Edison en Holi (21–22 Mar 2027) y Diwali (26–30 Oct 2027) para captar búsquedas anticipadas (28 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Agregar Sección 'Festivals' al Footer Global para Diwali y Holi (TSK-02371)</span>
+              <span>Nueva Sección 'Festivals' en el Pie de Página Global</span>
             </div>
             <div class="task-item-desc">
-              Implementación del bloque dedicado Festivals (#qs-footer-festivals) en todo el sitio vía Script Manager, Provider 6 y Banner 5 con enlaces directos (28 nov).
+              Integración permanente de enlaces directos a las páginas de Diwali y Holi en el pie de página de todo el sitio web (28 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 6 PDP SEO: Cajas de Regalo Festivas & Cestas de Mithai (TSK-01964)</span>
+              <span>Optimización SEO: Cajas de Regalo Festivas & Cestas de Mithai</span>
             </div>
             <div class="task-item-desc">
-              Optimización on-page de cajas de regalo festivas y cestas corporativas: Ganesh Boxes, Red & Gold Box, Holiday Season Peacock Box y Assorted Baskets (28 nov).
+              Mejora integral de cajas de regalo festivas y cestas corporativas: Ganesh Boxes, Red & Gold Box, Holiday Season Peacock Box y Assorted Baskets (28 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 5 PDP SEO: Snacks Salados & Namkeen (TSK-01963)</span>
+              <span>Optimización SEO: Snacks Salados & Namkeen</span>
             </div>
             <div class="task-item-desc">
-              Optimización completa de variedades de Mathi (Methi, Plain, Sweet), Namak Para, Sev y Spiced Cashews con Schema Product y atributos de frescura (28 nov).
+              Optimización completa de variedades de Mathi (Methi, Plain, Sweet), Namak Para, Sev y Spiced Cashews destacando frescura y preparación artesanal (28 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 4 PDP SEO: Dulces Bengalíes de Chhena Fresco (TSK-01962)</span>
+              <span>Optimización SEO: Dulces Bengalíes de Chhena Fresco</span>
             </div>
             <div class="task-item-desc">
               Optimización de fichas de Chum Chums (5 sabores), Sandesh y variedades de Kalakand enfocadas en envíos refrigerados y demanda regional (28 nov).
@@ -1460,27 +2005,27 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 3 PDP SEO: Familia de Barfis & Variedades de Khoya (TSK-01961)</span>
+              <span>Optimización SEO: Familia de Barfis & Variedades de Khoya</span>
             </div>
             <div class="task-item-desc">
-              Despliegue en producción de 10 productos de Barfi y especialidades de khoya con títulos ≤65 chars, guías gastronómicas E-E-A-T, FAQs y Schema v2 (21 nov).
+              Despliegue en vivo de 10 especialidades de Barfi y Khoya con títulos claros para buscadores, guías gastronómicas y preguntas frecuentes (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 3 — Khoya Pista Burfi (ID 113) & Besan Burfi (ID 110) (TSK-02289 / 02290)</span>
+              <span>Fichas Optimizadas: Khoya Pista Burfi & Besan Burfi</span>
             </div>
             <div class="task-item-desc">
-              Metadatos optimizados, variantes culturales y datos estructurados v2 para dos referentes clásicos de barfi artesanal (21 nov).
+              Metadatos optimizados, variantes culturales y fichas enriquecidas para dos referentes clásicos de barfi artesanal (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 3 — Chocolate Burfee (ID 99) & Gajar Burfi (ID 100) (TSK-02291 / 02292)</span>
+              <span>Fichas Optimizadas: Chocolate Burfee & Gajar Burfi</span>
             </div>
             <div class="task-item-desc">
               Contenido enriquecido con detalles de conservación, porciones por libra y palabras clave de regalos familiares (21 nov).
@@ -1490,27 +2035,27 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 3 — Patisa / Soan Papdi (ID 96) & Pista Pan (ID 89) (TSK-02293 / 02294)</span>
+              <span>Fichas Optimizadas: Patisa / Soan Papdi & Pista Pan</span>
             </div>
             <div class="task-item-desc">
-              Optimización on-page de textura hojaldrada tradicional, ingredientes 100% vegetarianos y especificaciones de envío nacional (21 nov).
+              Optimización de textura hojaldrada tradicional, ingredientes 100% vegetarianos y especificaciones de envío nacional (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 3 — Kaju Roll (ID 79) & Khoya Kalakand (ID 132) (TSK-02295 / 02296)</span>
+              <span>Fichas Optimizadas: Kaju Roll & Khoya Kalakand</span>
             </div>
             <div class="task-item-desc">
-              Fichas SEO para dulces premium de cajú/pistacho y leche khoya con FAQs transaccionales y etiquetas alt optimizadas (21 nov).
+              Fichas para dulces premium de cajú/pistacho y leche khoya con preguntas frecuentes de compra y descripción de imágenes (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 3 — Coconut Jamun (ID 108) & Malai Jamun (ID 114) (TSK-02297 / 02298)</span>
+              <span>Fichas Optimizadas: Coconut Jamun & Malai Jamun</span>
             </div>
             <div class="task-item-desc">
               Optimización de variantes especiales de Jamun rellenos y cubiertos con coco rallado para búsquedas de especialidad en EE.UU. (21 nov).
@@ -1520,17 +2065,17 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 2 PDP SEO: Especialidades de Halwa & Dulces Tradicionales (TSK-01960)</span>
+              <span>Optimización SEO: Especialidades de Halwa & Dulces Tradicionales</span>
             </div>
             <div class="task-item-desc">
-              Despliegue verificado al 100% de 10 productos tradicionales con meta descriptions de 145–155 caracteres y Schema JSON-LD v2 (21 nov).
+              Despliegue verificado de 10 productos tradicionales con descripciones optimizadas para Google y formato enriquecido (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 2 — Balushahi (ID 97) & Gujia / Gujiya (ID 166) (TSK-02279 / 02280)</span>
+              <span>Fichas Optimizadas: Balushahi & Gujia / Gujiya</span>
             </div>
             <div class="task-item-desc">
               Optimización orientada a búsquedas estacionales (Holi/Diwali) y variantes dialectales (Badusha / Gujiya) ya generando clics orgánicos (21 nov).
@@ -1540,10 +2085,10 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 2 — Malai Peda (ID 86), Kesar Peda (ID 150) & White Peda (ID 102) (TSK-02281–02283)</span>
+              <span>Fichas Optimizadas: Malai Peda, Kesar Peda & White Peda</span>
             </div>
             <div class="task-item-desc">
-              Estructuración semántica completa de la línea de Pedas tradicionales con usos ceremoniales, prasad de templo y conservación (21 nov).
+              Estructuración completa de la línea de Pedas tradicionales con usos ceremoniales, ofrendas y guía de conservación (21 nov).
             </div>
           </div>
 
@@ -1555,27 +2100,27 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 2 — Fresh Jalebi (ID 90) & Mysore Pak (ID 95) (TSK-02284 / 02285)</span>
+              <span>Fichas Optimizadas: Fresh Jalebi & Mysore Pak</span>
             </div>
             <div class="task-item-desc">
-              Optimización de productos icónicos en desi ghee y harina de garbanzo con marcado Schema v2 y FAQs de recalentado (21 nov).
+              Optimización de productos icónicos en desi ghee y harina de garbanzo con guías de recalentado y preparación (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Lote 2 — Kala Jamun (ID 101), Angoori Jamun (ID 128) & Agra Petha (ID 137) (TSK-02286–02288)</span>
+              <span>Fichas Optimizadas: Kala Jamun, Angoori Jamun & Agra Petha</span>
             </div>
             <div class="task-item-desc">
-              Cierre del Lote 2 con descripciones culturales auténticas, pureza sin conservantes y especificaciones de empaque térmico (21 nov).
+              Cierre de dulces tradicionales con descripciones culturales auténticas, pureza sin conservantes y detalles de empaque térmico (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Planificación de 5 Páginas SEO para Festividades Indias (TSK-02306)</span>
+              <span>Planificación de 5 Páginas Estacionales de Festividades Indias</span>
             </div>
             <div class="task-item-desc">
               Arquitectura estacional y calendario editorial para capturar picos anuales de búsqueda (Diwali, Holi, Rakhi, Navratri, Eid) (21 nov).
@@ -1585,7 +2130,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Análisis de Palabras Clave & Volúmenes de Festividades Indias (TSK-02307)</span>
+              <span>Estudio de Demanda y Palabras Clave de Festividades Indias</span>
             </div>
             <div class="task-item-desc">
               Investigación de demanda orgánica local y nacional en EE.UU. para términos de cajas de regalo, gujia, samosas y mithai festivo (21 nov).
@@ -1595,27 +2140,27 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Rediseño Integral de Página de Diwali & Secciones Comerciales (TSK-02305)</span>
+              <span>Rediseño Integral de Página de Diwali & Secciones Comerciales</span>
             </div>
             <div class="task-item-desc">
-              Reestructuración visual y SEO de <code>/seasonal/diwali-sweets-online/</code> con bloques de regalos corporativos, envío nacional y pickup en Iselin (21 nov).
+              Reestructuración visual y SEO de <code>/seasonal/diwali-sweets-online/</code> con bloques de regalos corporativos, envío nacional y recogida en Iselin (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Optimización de Imagen Principal de Diwali para SEO (TSK-02304)</span>
+              <span>Optimización de Imagen Principal de Diwali</span>
             </div>
             <div class="task-item-desc">
-              Compresión, formato web óptimo, dimensiones sin CLS y etiquetado alt descriptivo en el hero estacional de Diwali (21 nov).
+              Compresión, formato web rápido y etiquetado descriptivo en la imagen destacada de la campaña estacional de Diwali (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Añadir Formulario de Consultas para Pedidos al Por Mayor de Diwali (TSK-02300)</span>
+              <span>Formulario de Consultas para Pedidos al Por Mayor de Diwali</span>
             </div>
             <div class="task-item-desc">
               Integración de captación directa B2B para cajas corporativas, templos y eventos familiares durante la temporada festiva (21 nov).
@@ -1625,7 +2170,7 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Crear Imágenes para Regalos de Mithai & Pedidos Corporativos (TSK-02299)</span>
+              <span>Imágenes Dedicadas para Regalos de Mithai & Pedidos Corporativos</span>
             </div>
             <div class="task-item-desc">
               Producción de recursos visuales dedicados para cajas de obsequio y pedidos al por mayor en páginas estacionales (21 nov).
@@ -1635,17 +2180,17 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Redactar y Revisar el Contenido Comercial de Holi (TSK-02308)</span>
+              <span>Redacción Comercial y SEO de la Página de Holi</span>
             </div>
             <div class="task-item-desc">
-              Copywriting comercial enfocado en Gujia fresca, Thandai/snacks y cajas de celebración en <code>/seasonal/holi-sweets-snacks/</code> (21 nov).
+              Redacción enfocada en Gujia fresca, snacks y cajas de celebración en <code>/seasonal/holi-sweets-snacks/</code> (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Diseñar Tarjetas e Imágenes de Gujia & Samosas para Holi (TSK-02309 / 02310)</span>
+              <span>Tarjetas e Imágenes de Gujia & Samosas para Holi</span>
             </div>
             <div class="task-item-desc">
               Diseño de tarjetas de producto e imágenes optimizadas de Gujia y Samosas listas para la campaña estacional de primavera (21 nov).
@@ -1655,60 +2200,60 @@
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Corregir Encabezados y Medición de Interacciones Diwali/Holi (TSK-02301 / 02302)</span>
+              <span>Jerarquía de Títulos y Medición de Clics en Diwali y Holi</span>
             </div>
             <div class="task-item-desc">
-              Normalización de jerarquía H1–H3 en páginas estacionales y configuración de eventos GA4 para medir clics y envíos de formularios (21 nov).
+              Normalización de encabezados en páginas estacionales y medición precisa de clics y envíos de formularios en Google Analytics (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Añadir Diwali y Holi al Footer y Verificar Sitemap XML (TSK-02303)</span>
+              <span>Enlazado de Diwali y Holi y Verificación de Indexación en Google</span>
             </div>
             <div class="task-item-desc">
-              Enlazado interno desde pie de página y verificación de indexabilidad en el mapa del sitio para acelerar el rastreo de Googlebot (21 nov).
+              Enlazado interno desde el pie de página y verificación en el mapa del sitio para acelerar la indexación en Google (21 nov).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Publicación Semanal de Google Posts en Google Business Profile</span>
+              <span>Publicación Semanal de Novedades en Perfil de Google</span>
             </div>
             <div class="task-item-desc">
-              Incremento del perfil a 7+ publicaciones activas (Diwali sweets, Kaju Katli, snacks calientes y novedades), manteniendo señales frescas en el 3-Pack.
+              Incremento a 7+ publicaciones activas (Diwali sweets, Kaju Katli, snacks calientes y novedades), manteniendo señales activas en Google Maps.
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Subida Periódica de Fotos Reales de Productos y Local a GBP</span>
+              <span>Subida Periódica de Fotos Reales de Productos y Local a Google</span>
             </div>
             <div class="task-item-desc">
-              Ampliación del banco visual oficial a 82+ fotografías reales verificadas, respaldando el alza del +36.6% en clics web y +48.3% en rutas.
+              Ampliación de la galería oficial a 82+ fotografías reales verificadas, respaldando el alza del +36.6% en clics web y +48.3% en rutas.
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Gestión Activa de Reseñas en Google (257 Reseñas • 37% Respondidas)</span>
+              <span>Gestión Activa de Reseñas en Google (257 Reseñas • +4 Nuevas en Nov)</span>
             </div>
             <div class="task-item-desc">
-              Inicio de respuestas profesionales a reseñas recientes (subiendo de 0% a 37%) e impulso del GMB Health Score de 67.9 a 78.7 puntos.
+              Inicio de respuestas profesionales a reseñas recientes y crecimiento de +4 reseñas nuevas en noviembre (4× frente a +1 en octubre).
             </div>
           </div>
 
           <div class="task-item">
             <div class="task-item-title">
               <span class="task-check">✓</span>
-              <span>Auditoría y Reporte SEO Mensual de Noviembre 2026 (TSK-02468)</span>
+              <span>Auditoría y Reporte Ejecutivo Mensual de Noviembre 2026</span>
             </div>
             <div class="task-item-desc">
-              Consolidación factual de métricas GA4, Search Console, BigCommerce, Grid My Business y Bonsai con entrega ejecutiva (4 dic).
+              Consolidación de métricas de ventas, visitas, búsquedas en Google, llamadas y visibilidad en Google Maps con entrega ejecutiva.
             </div>
           </div>
 
@@ -1717,14 +2262,82 @@
 
       <div class="tasks-footer-bar">
         <div>
-          <strong>Quality Sweets</strong> • Registro Oficial de Operaciones Técnicas y Locales (Plataforma Bonsai)
+          <strong>Quality Sweets</strong> • Resumen Ejecutivo de Mejoras Implementadas
         </div>
         <div>
-          <span>✓ 43 Tareas Bonsai + 3 Flujos Continuos GBP Completados • Verificados al 4 de Diciembre 2026</span>
+          <span>✓ Catálogo 100% Optimizado + Campañas Estacionales + Gestión Activa de Google Maps</span>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Visor Ampliado de Imágenes (Lightbox) -->
+  <div id="imgLightbox" class="img-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button type="button" id="lightboxClose" class="img-lightbox-close" aria-label="Cerrar">&times;</button>
+    <button type="button" id="lightboxPrev" class="img-lightbox-nav img-lightbox-prev" aria-label="Anterior">&#8249;</button>
+    <div class="img-lightbox-stage">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+    <button type="button" id="lightboxNext" class="img-lightbox-nav img-lightbox-next" aria-label="Siguiente">&#8250;</button>
+    <div id="lightboxCaption" class="img-lightbox-caption"></div>
+    <div class="img-lightbox-hint">Haz clic fuera o presiona ESC para cerrar • Usa ← → para navegar</div>
+  </div>
+
+  <script>
+    (function () {
+      const images = Array.from(document.querySelectorAll('.panel img'));
+      const lightbox = document.getElementById('imgLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      let currentIndex = 0;
+
+      function showImage(index) {
+        if (!images.length) return;
+        currentIndex = (index + images.length) % images.length;
+        const target = images[currentIndex];
+        lightboxImg.src = target.src;
+        lightboxImg.alt = target.alt || '';
+        lightboxCaption.textContent = target.alt || 'Vista ampliada';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      images.forEach((img, idx) => {
+        img.title = 'Haz clic para ampliar';
+        img.addEventListener('click', () => showImage(idx));
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightboxImg.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showImage(currentIndex - 1);
+      });
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showImage(currentIndex + 1);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+        if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+      });
+    })();
+  </script>
 
 </body>
 </html>
