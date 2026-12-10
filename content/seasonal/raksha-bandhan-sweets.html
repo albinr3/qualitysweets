@@ -1,0 +1,315 @@
+<style>
+#PageBreadcrumb { display:none; }
+#LayoutColumn1 > h1.TitleHeading { display:block; color:#541522; font-family:Georgia,serif; font-size:clamp(2rem,5vw,3.5rem); line-height:1.2; margin:24px 20px 12px; }
+.qs-rakhi * { box-sizing: border-box; }
+.qs-rakhi { margin: 0; background: #fdfbf7; color: #342b29; font-family: Arial, sans-serif; line-height: 1.7; }
+.qs-rakhi .page { max-width: 1160px; margin: 0 auto; padding: 32px 24px 76px; }
+.qs-rakhi h2, .qs-rakhi h3 { color: #541522; font-family: Georgia, serif; line-height: 1.2; }
+.qs-rakhi h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin: 0 0 16px; }
+.qs-rakhi h3 { font-size: 1.35rem; margin: 0 0 10px; }
+.qs-rakhi p { margin: 0 0 16px; }
+.qs-rakhi a { color: #761b37; }
+.qs-rakhi a:focus-visible, .qs-rakhi summary:focus-visible { outline: 3px solid #c58e22; outline-offset: 4px; }
+.qs-rakhi .hero { background: #541522; color: #fff; border-radius: 16px; padding: clamp(26px, 5vw, 60px); display: grid; gap: 32px; overflow: hidden; }
+.qs-rakhi .hero-image { display: block; width: 100%; max-height: 440px; object-fit: cover; border-radius: 10px; }
+.qs-rakhi .hero h2 { color: #fffaf1; max-width: 780px; margin-bottom: 16px; }
+.qs-rakhi .hero p { max-width: 720px; font-size: 1.12rem; color: #f6e9df; }
+.qs-rakhi .eyebrow, .qs-rakhi .section-label { display: block; font-size: .78rem; font-weight: bold; letter-spacing: .13em; text-transform: uppercase; }
+.qs-rakhi .hero .eyebrow { color: #f3d68b; margin-bottom: 10px; }
+.qs-rakhi .hero .festival-dates { display: inline-block; background: rgba(243, 214, 139, 0.14); border: 1px solid rgba(243, 214, 139, 0.45); border-radius: 6px; padding: 8px 12px; font-size: .95rem; color: #fffaf1; margin: 0 0 16px; }
+.qs-rakhi .section-label { color: #87621b; margin-bottom: 10px; }
+.qs-rakhi .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.qs-rakhi .button { display: inline-block; background: #e5c574; color: #32131b; border: 1px solid #e5c574; border-radius: 5px; padding: 12px 20px; font-weight: bold; text-decoration: none; }
+.qs-rakhi .button:hover { background: #f4dc9c; }
+.qs-rakhi .button-outline { background: transparent; border-color: #dbbd78; color: #fffaf1; }
+.qs-rakhi .button-outline:hover { background: #713044; }
+.qs-rakhi .section { padding: 72px 0 0; scroll-margin-top: 20px; }
+.qs-rakhi .section-intro { max-width: 740px; margin-bottom: 28px; }
+.qs-rakhi .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.qs-rakhi .card { background: #fff; border: 1px solid #e8ddd4; border-radius: 12px; padding: 24px; }
+.qs-rakhi .card-image { display: block; width: 100%; height: 220px; object-fit: cover; border-radius: 7px; margin-bottom: 22px; }
+.qs-rakhi .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.qs-rakhi .product-card { background: #fff; border: 1px solid #e8ddd4; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.qs-rakhi .product-card img { display: block; width: 100%; height: 240px; object-fit: cover; background: #f3e6d8; }
+.qs-rakhi .product-body { padding: 25px; display: flex; flex-direction: column; flex: 1; }
+.qs-rakhi .product-body p { flex: 1; }
+.qs-rakhi .product-body a { font-weight: bold; }
+.qs-rakhi .corporate-panel { background: #541522; color: #f8ede5; border-radius: 12px; padding: clamp(28px, 5vw, 56px); }
+.qs-rakhi .corporate-panel h2 { color: #fffaf1; }
+.qs-rakhi .corporate-panel .section-label { color: #f0d088; }
+.qs-rakhi .corporate-panel p { max-width: 760px; }
+.qs-rakhi .bulk-form { max-width: 760px; margin-top: 24px; padding: 24px; border-radius: 8px; background: #fffaf3; color: #342b29; }
+.qs-rakhi .bulk-form h3 { margin-bottom: 16px; }
+.qs-rakhi .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.qs-rakhi .form-field { margin-bottom: 16px; }
+.qs-rakhi .form-field label { display: block; margin-bottom: 5px; font-weight: bold; }
+.qs-rakhi .form-field input, .qs-rakhi .form-field textarea { display: block; width: 100%; padding: 11px 12px; border: 1px solid #a9948b; border-radius: 5px; background: #fff; color: #342b29; font: inherit; }
+.qs-rakhi .form-field textarea { min-height: 130px; resize: vertical; }
+.qs-rakhi .bulk-form button { cursor: pointer; font: inherit; font-weight: bold; }
+.qs-rakhi .bulk-form .form-help { margin: 12px 0 0; font-size: .9rem; }
+.qs-rakhi .notice { padding: 28px 32px; background: #f5eee2; border-left: 4px solid #bc8d30; border-radius: 5px; }
+.qs-rakhi .notice p:last-child, .qs-rakhi .card p:last-child, .qs-rakhi .corporate-panel p:last-child { margin-bottom: 0; }
+.qs-rakhi .faq details { background: #fff; border: 1px solid #e8ddd4; border-radius: 8px; padding: 20px 24px; }
+.qs-rakhi .faq details + details { margin-top: 12px; }
+.qs-rakhi .faq summary { color: #541522; cursor: pointer; font: bold 1.15rem Georgia, serif; }
+.qs-rakhi .faq details p { margin: 15px 0 0; }
+@media (max-width: 800px) { .qs-rakhi .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .qs-rakhi .page { padding: 18px 16px 56px; } .qs-rakhi .hero { padding: 28px 20px; gap: 26px; } .qs-rakhi .grid, .qs-rakhi .product-grid, .qs-rakhi .form-grid { grid-template-columns: 1fr; } .qs-rakhi .actions .button { width: 100%; text-align: center; } .qs-rakhi .section { padding-top: 52px; } .qs-rakhi .notice { padding: 24px; } }
+</style>
+
+<div class="qs-rakhi">
+  <div class="page" id="top">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">Quality Sweets · Iselin, New Jersey</span>
+        <h2>Fresh Rakhi Sweets &amp; Raksha Bandhan Gift Boxes</h2>
+        <p class="festival-dates"><strong>Raksha Bandhan 2027 (NJ):</strong> Monday, August 16, 2027 &middot; Order early for nationwide US shipping or Iselin counter pickup</p>
+        <p>Celebrate the bond between brothers and sisters with handcrafted Indian mithai and assorted gift boxes from Quality Sweets. Since 2003, our Iselin kitchen has prepared classic sweets like Kaju Katli, Besan Ladoo, Motichur Ladoo, and Kesar Peda for family celebrations across New Jersey and the USA.</p>
+        <div class="actions">
+          <a class="button" href="https://qualitysweetsnj.com/mithai-box/">Shop Mithai Gift Boxes</a>
+          <a class="button button-outline" href="https://qualitysweetsnj.com/indian-sweets/">Browse All Indian Sweets</a>
+        </div>
+      </div>
+      <img class="hero-image" src="https://cdn10.bigcommerce.com/s-2ygwtj/products/140/images/335/Assorted_sweets__05554.1790725949.1280.1280.jpg?c=2" alt="Assorted handcrafted Indian mithai gift box for Raksha Bandhan from Quality Sweets" width="1280" height="1280" fetchpriority="high">
+    </header>
+
+    <section class="section" aria-labelledby="rakhi-selection">
+      <span class="section-label">Traditional Raksha Bandhan Favorites</span>
+      <h2 id="rakhi-selection">Popular Rakhi Sweets &amp; Mithai Boxes</h2>
+      <p class="section-intro">Every Raksha Bandhan celebration calls for sharing something sweet. Choose from our signature single-variety mithai or assorted gift boxes made fresh in our Iselin, NJ kitchen with zero artificial preservatives.</p>
+      <div class="product-grid">
+        <article class="product-card">
+          <img src="https://cdn10.bigcommerce.com/s-2ygwtj/products/77/images/308/Plain_Burfi__57958.1790725926.1280.1280.jpg?c=2" alt="Freshly sliced Kaju Katli cashew fudge diamonds" width="1280" height="1280" loading="lazy" decoding="async">
+          <div class="product-body">
+            <h3>Kaju Katli</h3>
+            <p>Our #1 festive sweet—smooth, rich diamond-cut cashew fudge made strictly with 100% whole cashews, pure sugar, and cardamom. Travels cleanly across the US.</p>
+            <a href="https://qualitysweetsnj.com/kaju-katli/">View Kaju Katli</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="https://cdn10.bigcommerce.com/s-2ygwtj/products/104/images/299/Motichur_Ladoo__31599.1790725936.1280.1280.jpg?c=2" alt="Golden Motichur Ladoo made with fine boondi pearls" width="1280" height="1280" loading="lazy" decoding="async">
+          <div class="product-body">
+            <h3>Motichur Ladoo</h3>
+            <p>Soft, melt-in-your-mouth golden boondi pearls infused with cardamom and festive aroma—a classic Rakhi favorite for brothers, sisters, and family gatherings.</p>
+            <a href="https://qualitysweetsnj.com/motichur-ladoo/">View Motichur Ladoo</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="https://cdn10.bigcommerce.com/s-2ygwtj/products/98/images/294/Besan_Ladoo__03878.1790725934.1280.1280.jpg?c=2" alt="Traditional roasted Besan Ladoo" width="1280" height="1280" loading="lazy" decoding="async">
+          <div class="product-body">
+            <h3>Besan Ladoo</h3>
+            <p>Slow-roasted chickpea flour blended with pure ghee and aromatic spices into rich, nutty ladoos with a naturally comforting texture.</p>
+            <a href="https://qualitysweetsnj.com/besan-ladoo/">View Besan Ladoo</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="https://cdn11.bigcommerce.com/s-2ygwtj/products/150/images/348/kesar_peda__73796.1790725953.1280.1280.jpg?c=2" alt="Golden saffron Kesar Peda made with khoya" width="1280" height="1280" loading="lazy" decoding="async">
+          <div class="product-body">
+            <h3>Kesar Peda</h3>
+            <p>Slow-cooked dairy khoya infused with genuine saffron threads and green cardamom—traditional, celebratory, and ideal for Raksha Bandhan puja and gifting.</p>
+            <a href="https://qualitysweetsnj.com/kesar-peda/">View Kesar Peda</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="https://cdn10.bigcommerce.com/s-2ygwtj/products/140/images/335/Assorted_sweets__05554.1790725949.1280.1280.jpg?c=2" alt="Assorted Sweets Box for Raksha Bandhan gifting" width="1280" height="1280" loading="lazy" decoding="async">
+          <div class="product-body">
+            <h3>Assorted Sweets Box</h3>
+            <p>A curated mix of traditional Indian sweets ready to share with siblings, cousins, and extended family. Compare sizes and options on the product page.</p>
+            <a href="https://qualitysweetsnj.com/assorted-sweets-box/">View Assorted Sweets Box</a>
+          </div>
+        </article>
+        <article class="product-card">
+          <img src="https://cdn10.bigcommerce.com/s-2ygwtj/products/176/images/424/quality-sweets-iselin-mithai-counter__55322.1795300902.1280.1280.jpg?c=2" alt="Fresh mithai display counter at Quality Sweets on Oak Tree Road, Iselin NJ" width="1280" height="1280" loading="lazy" decoding="async">
+          <div class="product-body">
+            <h3>Gift Baskets &amp; Custom Boxes</h3>
+            <p>Sending a larger gift for the whole family? Explore our full collection of mithai gift boxes and assorted baskets for every budget.</p>
+            <a href="https://qualitysweetsnj.com/mithai-box/">Explore All Gift Boxes</a>
+          </div>
+        </article>
+      </div>
+      <div class="actions" style="margin-top: 28px;">
+        <a class="button" href="https://qualitysweetsnj.com/indian-sweets/">View All Indian Sweets</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rakhi-gifting">
+      <span class="section-label">Made for Family &amp; Siblings</span>
+      <h2 id="rakhi-gifting">Gifting Raksha Bandhan Sweets Near You or Across the USA</h2>
+      <div class="grid">
+        <article class="card">
+          <img class="card-image" src="https://cdn10.bigcommerce.com/s-2ygwtj/products/176/images/430/handcrafted-mithai-kitchen-preparation__73136.1795304209.1280.1280.webp?c=2" alt="Handcrafted Indian mithai prepared fresh in the Quality Sweets kitchen" width="1024" height="576" loading="lazy" decoding="async">
+          <h3>Traditional Mithai &amp; Barfi</h3>
+          <p>Looking for a specific sweet your brother or sister loves? Browse our <a href="https://qualitysweetsnj.com/barfi/">Barfi &amp; Kaju Katli</a>, <a href="https://qualitysweetsnj.com/traditional-mithai/">Traditional Mithai</a>, and <a href="https://qualitysweetsnj.com/bengali-sweets/">Bengali Sweets</a> collections to build the right assortment.</p>
+          <p><a href="https://qualitysweetsnj.com/traditional-mithai/">Explore Traditional Mithai</a></p>
+        </article>
+        <article class="card">
+          <img class="card-image" src="https://cdn10.bigcommerce.com/s-2ygwtj/products/176/images/425/bulk-namkeen-savory-snack-order__87021.1795300902.1280.1280.webp?c=2" alt="Crispy Indian namkeen and savory snacks for family celebrations" width="1024" height="576" loading="lazy" decoding="async">
+          <h3>Pair Sweets with Indian Snacks &amp; Namkeen</h3>
+          <p>Balance your Raksha Bandhan table with crisp dry snacks, chevda, mathi, and spiced nuts. Dry namkeen pairs effortlessly with mithai boxes and ships well nationwide.</p>
+          <p><a href="https://qualitysweetsnj.com/indian-snacks/">Browse Indian Snacks &amp; Namkeen</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rakhi-shipping">
+      <div class="notice">
+        <span class="section-label">Step-by-Step Ordering Guide</span>
+        <h2 id="rakhi-shipping">How to Order Rakhi Sweets (USA Shipping &amp; Iselin, NJ Pickup)</h2>
+        <p><strong>Option 1 — Order Online for Nationwide US Shipping:</strong></p>
+        <ol style="margin: 0 0 18px 20px; padding: 0;">
+          <li><strong>Choose your sweets or gift box:</strong> Open any product above (such as <a href="https://qualitysweetsnj.com/kaju-katli/">Kaju Katli</a> or <a href="https://qualitysweetsnj.com/assorted-sweets-box/">Assorted Sweets Box</a>), browse <a href="https://qualitysweetsnj.com/indian-sweets/">All Indian Sweets</a>, or explore <a href="https://qualitysweetsnj.com/mithai-box/">Mithai Gift Boxes</a>. Check the product page to confirm it is eligible for shipping.</li>
+          <li><strong>Select weight or box size &amp; add to cart:</strong> Pick your preferred size, click <em>Add to Cart</em>, and enter the recipient's US delivery address at checkout.</li>
+          <li><strong>Fresh FedEx dispatch (Mon–Wed):</strong> Orders ship Monday through Wednesday from our Iselin, NJ kitchen with insulated packaging and cold packs where needed so sweets stay fresh in transit. See our <a href="https://qualitysweetsnj.com/shipping-refunds/">Shipping &amp; Delivery Policy</a> for transit details.</li>
+        </ol>
+        <p><strong>Option 2 — Order for Iselin / Edison, NJ Counter Pickup:</strong></p>
+        <ol style="margin: 0; padding: 0 0 0 20px;">
+          <li><strong>Order online for pickup</strong> and select <em>Store Pickup</em> at checkout, <strong>or call ahead</strong> at <a href="tel:7322833799">(732) 283-3799</a> before visiting.</li>
+          <li><strong>Pick up at our counter:</strong> Visit <strong>1384 Oak Tree Road, Iselin, NJ 08830</strong> (Takeout &amp; Pickup Only) to collect your order or shop fresh mithai by the pound in person.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rakhi-bulk">
+      <div class="corporate-panel">
+        <span class="section-label">Large Family &amp; Community Orders</span>
+        <h2 id="rakhi-bulk">Planning Multiple Rakhi Gift Boxes?</h2>
+        <p>Ordering multiple mithai boxes for extended family, community events, or temple gatherings? Send us your estimated box count, preferred sweets, and target date, and our team will follow up with current availability.</p>
+        <form class="bulk-form" action="https://qualitysweetsnj.com/pages.php?action=sendContactForm" method="post">
+          <h3>Inquire About Raksha Bandhan Orders</h3>
+          <div class="form-grid">
+            <div class="form-field"><label for="rakhi-name">Name *</label><input id="rakhi-name" name="contact_fullname" autocomplete="name" required></div>
+            <div class="form-field"><label for="rakhi-phone">Phone *</label><input id="rakhi-phone" name="contact_phone" type="tel" autocomplete="tel" required></div>
+          </div>
+          <div class="form-field"><label for="rakhi-email">Email *</label><input id="rakhi-email" name="contact_email" type="email" autocomplete="email" required></div>
+          <div class="form-field"><label for="rakhi-details">Order details *</label><textarea id="rakhi-details" name="contact_question" required placeholder="Tell us how many gift boxes you need, preferred sweets (e.g., Kaju Katli, Ladoo), and pickup or shipping date."></textarea></div>
+          <button class="button" type="submit">Send Inquiry</button>
+          <p class="form-help">You'll be taken to the store's contact page when you submit, or call us at (732) 283-3799.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="rakhi-faq">
+      <span class="section-label">Here to Help</span>
+      <h2 id="rakhi-faq">Raksha Bandhan Sweets — Frequently Asked Questions</h2>
+      <details>
+        <summary>Do your Raksha Bandhan gift boxes include a physical Rakhi thread?</summary>
+        <p>No. Quality Sweets focuses exclusively on fresh, handcrafted Indian mithai, gift boxes, and savory snacks from our regular catalog. Physical Rakhi threads are not included.</p>
+      </details>
+      <details>
+        <summary>Which Indian sweets travel best if I send a Rakhi gift box across the USA?</summary>
+        <p>Dry, firm sweets like <a href="https://qualitysweetsnj.com/kaju-katli/">Kaju Katli</a>, <a href="https://qualitysweetsnj.com/besan-ladoo/">Besan Ladoo</a>, <a href="https://qualitysweetsnj.com/kesar-peda/">Kesar Peda</a>, and dry snacks travel especially well. Check each product page to confirm whether an item ships nationwide or is Iselin pickup only.</p>
+      </details>
+      <details>
+        <summary>When should I place my Rakhi sweets order for shipping?</summary>
+        <p>We ship nationwide Monday through Wednesday via FedEx so sweets do not sit in transit over the weekend. For Raksha Bandhan, we recommend ordering at least one week ahead of your celebration date.</p>
+      </details>
+      <details>
+        <summary>Can I pick up Raksha Bandhan sweets in Iselin or Edison, NJ?</summary>
+        <p>Yes! You can pick up fresh mithai by the pound or pre-packed gift boxes at our store on <strong>1384 Oak Tree Road, Iselin, NJ 08830</strong> (takeout &amp; pickup only). Visit our <a href="https://qualitysweetsnj.com/locations/iselin-nj/">Iselin NJ Store page</a> or call (732) 283-3799.</p>
+      </details>
+    </section>
+  </div>
+</div>
+
+<script type="application/ld+json" id="qs-schema-rakhi-v1">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://qualitysweetsnj.com/seasonal/raksha-bandhan-sweets/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://qualitysweetsnj.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mithai Boxes & Gift Baskets",
+          "item": "https://qualitysweetsnj.com/mithai-box/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Raksha Bandhan Sweets & Rakhi Gift Boxes",
+          "item": "https://qualitysweetsnj.com/seasonal/raksha-bandhan-sweets/"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://qualitysweetsnj.com/seasonal/raksha-bandhan-sweets/#webpage",
+      "url": "https://qualitysweetsnj.com/seasonal/raksha-bandhan-sweets/",
+      "name": "Raksha Bandhan Sweets & Rakhi Gift Boxes",
+      "description": "Order fresh Rakhi sweets, mithai gift boxes, and traditional Indian treats for Raksha Bandhan with nationwide US shipping and Iselin, NJ pickup.",
+      "breadcrumb": {
+        "@id": "https://qualitysweetsnj.com/seasonal/raksha-bandhan-sweets/#breadcrumb"
+      },
+      "isPartOf": {
+        "@id": "https://qualitysweetsnj.com/#website"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://qualitysweetsnj.com/seasonal/raksha-bandhan-sweets/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do your Raksha Bandhan gift boxes include a physical Rakhi thread?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Quality Sweets focuses exclusively on fresh, handcrafted Indian mithai, gift boxes, and savory snacks from our regular catalog. Physical Rakhi threads are not included."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Indian sweets travel best if I send a Rakhi gift box across the USA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dry, firm sweets like Kaju Katli, Besan Ladoo, Kesar Peda, and dry snacks travel especially well. Check each product page to confirm whether an item ships nationwide or is Iselin pickup only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I place my Rakhi sweets order for shipping?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We ship nationwide Monday through Wednesday via FedEx so sweets do not sit in transit over the weekend. For Raksha Bandhan, we recommend ordering at least one week ahead of your celebration date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I pick up Raksha Bandhan sweets in Iselin or Edison, NJ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can pick up fresh mithai by the pound or pre-packed gift boxes at 1384 Oak Tree Road, Iselin, NJ 08830 (takeout and pickup only)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script id="qs-seasonal-tracking-v1">
+(function(){
+  var root=document.querySelector('.qs-rakhi'); if(!root || root.dataset.seasonalTracking) return;
+  root.dataset.seasonalTracking='1';
+  var season='rakhi';
+  function send(name,params){if(typeof window.gtag==='function') window.gtag('event',name,params);}
+  root.addEventListener('click',function(e){
+    var link=e.target.closest && e.target.closest('a[href]'); if(!link || !root.contains(link)) return;
+    var href=link.getAttribute('href')||''; if(href.indexOf('#')===0) return;
+    var dest; try{dest=new URL(href,location.href);}catch(err){return;}
+    if(dest.protocol!=='https:' && dest.protocol!=='http:') return;
+    send('seasonal_link_click',{season:season,link_path:dest.pathname,link_text:(link.textContent||'').trim().slice(0,80)});
+  });
+  var form=root.querySelector('.bulk-form'); if(form){
+    var started=false; form.addEventListener('focusin',function(){if(!started){started=true;send('seasonal_form_start',{season:season});}});
+    form.addEventListener('submit',function(){if(form.checkValidity())send('seasonal_form_submit_attempt',{season:season});});
+  }
+})();
+</script>

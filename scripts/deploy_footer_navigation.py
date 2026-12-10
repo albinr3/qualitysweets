@@ -127,6 +127,7 @@ FOOTER_NAV_SCRIPT_HTML = r"""<script id="qs-footer-nap">
             '    <ul>',
             '      <li><a href="/seasonal/diwali-sweets-online/">Diwali Sweets &amp; Gift Boxes</a></li>',
             '      <li><a href="/seasonal/holi-sweets-snacks/">Holi Sweets &amp; Snacks</a></li>',
+            '      <li><a href="/seasonal/raksha-bandhan-sweets/">Raksha Bandhan Sweets &amp; Gift Boxes</a></li>',
             '    </ul>',
             '  </div>',
             '</div>'
