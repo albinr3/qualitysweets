@@ -1,0 +1,293 @@
+<script id="qs-ga4-interaction-events-v4">
+(function () {
+  "use strict";
+  var startedCateringQuote = false;
+  var leadSubmitted = false;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  window.gtag = window.gtag || gtag;
+  window.gtag("js", new Date());
+  window.gtag("config", "G-34WFEPDKY8", {
+    ignore_referrer: "store-2ygwtj.mybigcommerce.com,qualitysweetsnj.com"
+  });
+
+  function pageType() {
+    var currentPath = window.location.pathname.toLowerCase();
+    if (currentPath.indexOf("/catering/") === 0) return "catering";
+    if (currentPath.indexOf("/menu/") === 0) return "takeout_menu";
+    if (currentPath.indexOf("/locations/") === 0) return "location";
+    if (currentPath === "/contact-us/") return "contact";
+    if (document.querySelector('meta[property="og:type"][content="product"]')) return "product";
+    return "storefront";
+  }
+
+  function send(name, params) {
+    var eventParams = params || {};
+    eventParams.page_type = eventParams.page_type || pageType();
+    if (typeof window.gtag === "function") {
+      window.gtag("event", name, eventParams);
+      return;
+    }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(["event", name, eventParams]);
+  }
+
+  function ctaLocation(link) {
+    if (!link || !link.closest) return "page_content";
+    if (link.closest("header")) return "header";
+    if (link.closest("footer")) return "footer";
+    if (link.closest(".qs-catering")) return "catering_content";
+    if (link.closest(".qs-menu")) return "takeout_menu_content";
+    return "page_content";
+  }
+
+  // Click listeners for Phone, Email, Directions, Cart & Checkout
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest && event.target.closest("a[href]");
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    var lowerHref = href.toLowerCase();
+    var loc = ctaLocation(link);
+
+    // Standardized Phone Call Tracking (click_call)
+    if (lowerHref.indexOf("tel:") === 0) {
+      send("click_call", {
+        cta_location: loc,
+        link_url: href,
+        page_location: window.location.href
+      });
+    }
+    // Standardized Email Click Tracking (click_email)
+    else if (lowerHref.indexOf("mailto:") === 0) {
+      send("click_email", {
+        cta_location: loc,
+        link_url: href,
+        page_location: window.location.href
+      });
+    }
+    // Secondary Directions Click
+    else if (lowerHref.indexOf("maps.app.goo.gl") !== -1 || lowerHref.indexOf("google.com/maps") !== -1) {
+      send("click_directions", {
+        cta_location: loc,
+        page_location: window.location.href
+      });
+    }
+    // Direct add to cart links
+    else if (lowerHref.indexOf("cart.php?action=add") !== -1) {
+      var directProductMatch = lowerHref.match(/[?&]product_id=(\d+)/);
+      if (directProductMatch) trackAdd(directProductMatch[1], loc);
+    }
+    // Begin checkout links
+    else if (lowerHref.indexOf("checkout.php") !== -1) {
+      send("begin_checkout", cartParams(lastCart, { cta_location: loc }));
+    }
+  });
+
+  // Ecommerce: prices, quantities and currency come from the storefront cart API.
+  var PENDING_KEY = "qs_ga4_pending_add";
+  var lastCart = null;
+  var addCheck = 0;
+
+  function round2(number) { return Math.round(number * 100) / 100; }
+
+  function fetchCart() {
+    return fetch("/api/storefront/carts", { credentials: "same-origin", headers: { Accept: "application/json" } })
+      .then(function (response) {
+        if (!response.ok) throw new Error("cart " + response.status);
+        return response.json();
+      })
+      .then(function (carts) {
+        lastCart = (carts && carts[0]) || null;
+        return lastCart;
+      });
+  }
+
+  function cartLines(cart) {
+    var lines = (cart && cart.lineItems) || {};
+    return (lines.physicalItems || []).concat(lines.digitalItems || []);
+  }
+
+  function toItem(line, quantity) {
+    return { item_id: String(line.productId), item_name: line.name, price: Number(line.salePrice), quantity: quantity };
+  }
+
+  function cartParams(cart, params) {
+    var lines = cartLines(cart);
+    if (!lines.length) return params;
+    params.currency = cart.currency.code;
+    params.value = round2(Number(cart.cartAmount));
+    params.items = lines.map(function (line) { return toItem(line, line.quantity); });
+    return params;
+  }
+
+  function quantities(cart) {
+    var result = {};
+    cartLines(cart).forEach(function (line) { result[line.id] = line.quantity; });
+    return result;
+  }
+
+  function readPending() {
+    try { return JSON.parse(sessionStorage.getItem(PENDING_KEY)); } catch (error) { return null; }
+  }
+  function writePending(pending) {
+    try {
+      if (pending) sessionStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+      else sessionStorage.removeItem(PENDING_KEY);
+    } catch (error) {}
+  }
+
+  // Sends add_to_cart only for quantity that really reached the cart.
+  function resolvePending(cart) {
+    var pending = readPending();
+    if (!pending) return true;
+    var added = cartLines(cart).filter(function (line) {
+      return String(line.productId) === pending.productId && line.quantity > (pending.before[line.id] || 0);
+    }).map(function (line) { return toItem(line, line.quantity - (pending.before[line.id] || 0)); });
+    if (!added.length) return false;
+    writePending(null);
+    send("add_to_cart", {
+      cta_location: pending.location,
+      currency: cart.currency.code,
+      value: round2(added.reduce(function (sum, item) { return sum + item.price * item.quantity; }, 0)),
+      items: added
+    });
+    return true;
+  }
+
+  function checkAdd(delays) {
+    var current = ++addCheck; // A newer attempt replaces the previous check.
+    (function next(index) {
+      if (index >= delays.length) { writePending(null); return; }
+      setTimeout(function () {
+        if (current !== addCheck) return;
+        fetchCart().then(function (cart) {
+          return current !== addCheck || resolvePending(cart);
+        }, function () { return current !== addCheck; }).then(function (done) {
+          if (!done) next(index + 1);
+        });
+      }, delays[index]);
+    }(0));
+  }
+
+  function trackAdd(productId, location) {
+    writePending({ productId: String(productId), location: location, before: quantities(lastCart), at: Date.now() });
+    checkAdd([1000, 1000, 1500, 2500, 4000]);
+  }
+
+  function productItem(form) {
+    if (!form) return null;
+    var input = form.querySelector('input[name="product_id"]');
+    if (!input || !input.value) return null;
+    var heading = document.querySelector('#ProductDetails h1, .PrimaryProductDetails h1, h1');
+    var item = { item_id: input.value };
+    if (heading && heading.textContent.trim()) item.item_name = heading.textContent.trim();
+    return item;
+  }
+
+  function metaContent(property) {
+    var meta = document.querySelector('meta[property="' + property + '"]');
+    return meta ? meta.getAttribute("content") : "";
+  }
+
+  function setupEcommerceEvents() {
+    var productForm = document.getElementById("productDetailsAddToCartForm");
+    var item = productItem(productForm);
+    var isCart = window.location.pathname.toLowerCase().indexOf("/cart.php") === 0;
+    if (item) {
+      var viewParams = { items: [item] };
+      var price = parseFloat(metaContent("product:price:amount"));
+      if (price > 0) {
+        item.price = price;
+        item.quantity = 1;
+        viewParams.value = price;
+        viewParams.currency = metaContent("product:price:currency") || "USD";
+      }
+      send("view_item", viewParams);
+      productForm.addEventListener("submit", function () { trackAdd(item.item_id, "product_page"); });
+    }
+
+    // A full-page add lands here: confirm it, or drop it if the store rejected it.
+    var pending = readPending();
+    if (pending && Date.now() - pending.at > 60000) { writePending(null); pending = null; }
+    var hasAddLinks = document.querySelector('a[href*="cart.php?action=add"]');
+    if (!item && !isCart && !pending && !hasAddLinks) return;
+    fetchCart().then(function (cart) {
+      if (pending && !resolvePending(cart) && isCart) writePending(null);
+      return cart;
+    }, function () { return null; }).then(function (cart) {
+      if (isCart && window.location.search.toLowerCase().indexOf("action=add") === -1) send("view_cart", cartParams(cart, {}));
+    });
+  }
+
+  // Catering Form Telemetry (catering_quote_start & generate_lead - NO PII)
+  function setupCateringForm() {
+    var cateringForm = document.getElementById("b2b-catering-form") || document.querySelector("form.qs-catering-form, form[action*='catering']");
+    if (!cateringForm) return;
+
+    cateringForm.addEventListener("focusin", function () {
+      if (startedCateringQuote) return;
+      startedCateringQuote = true;
+      send("catering_quote_start", {
+        cta_location: "catering_form",
+        page_location: window.location.href
+      });
+    });
+
+    cateringForm.addEventListener("change", function (event) {
+      var target = event.target;
+      if (!target || (target.name !== "event_type" && target.name !== "service")) return;
+      send("select_catering_service", {
+        cta_location: "catering_form",
+        service_type: target.value || "unspecified"
+      });
+    });
+
+    cateringForm.addEventListener("submit", function (e) {
+      if (leadSubmitted) return;
+      if (typeof cateringForm.checkValidity === "function" && !cateringForm.checkValidity()) return;
+      leadSubmitted = true;
+      send("generate_lead", {
+        form_id: "b2b_catering_form",
+        form_name: "Catering & Bulk Order Inquiry",
+        service_type: "catering",
+        cta_location: "catering_form",
+        page_location: window.location.href
+      });
+    });
+  }
+
+  // Contact Form Telemetry (generate_lead - NO PII)
+  function setupContactForm() {
+    var contactForm = document.querySelector("form.contact-form, form[action*='contact'], .PageContent form");
+    if (!contactForm || contactForm.id === "b2b-catering-form") return;
+
+    contactForm.addEventListener("submit", function (e) {
+      if (leadSubmitted) return;
+      if (typeof contactForm.checkValidity === "function" && !contactForm.checkValidity()) return;
+      leadSubmitted = true;
+      send("generate_lead", {
+        form_id: "contact_us_form",
+        form_name: "Store Contact Inquiry",
+        service_type: "contact",
+        cta_location: "contact_page",
+        page_location: window.location.href
+      });
+    });
+  }
+
+  function init() {
+    setupCateringForm();
+    setupContactForm();
+    setupEcommerceEvents();
+    if (window.location.pathname.toLowerCase().indexOf("/menu/") === 0) {
+      send("view_takeout_menu", { cta_location: "page_load" });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
